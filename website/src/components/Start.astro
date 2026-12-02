@@ -1,0 +1,383 @@
+---
+import { Image } from 'astro:assets';
+import Check from 'lucide-static/icons/check.svg';
+
+import inbox from '../assets/panel/inbox.webp';
+import logo from '../assets/logo.png';
+import { site } from '../site';
+
+const allowed = ['See and search your email', 'Mark, star and archive it', 'Show your photo'];
+---
+
+<section class="start" id="start" aria-labelledby="start-title">
+  <h2 id="start-title">Three steps and you’re in</h2>
+  <ol>
+    <li data-scene style="--i: 0">
+      <div class="picture" aria-hidden="true">
+        <div class="add">
+          <span>Add to Chrome</span>
+          <span><Check /> Added</span>
+        </div>
+      </div>
+      <h3>Add it to Chrome</h3>
+      {
+        site.storeUrl ? (
+          <p>
+            Get it from the <a href={site.storeUrl}>Chrome Web Store</a>. It is
+            free.
+          </p>
+        ) : (
+          <p>
+            It is on its way to the Chrome Web Store. Can’t wait?{' '}
+            <a href={`${site.repo}#run-it-yourself`}>Build it yourself</a>.
+          </p>
+        )
+      }
+    </li>
+    <li data-scene style="--i: 1">
+      <div class="picture" aria-hidden="true">
+        <ul class="glass">
+          {allowed.map((text, i) => <li style={`--n: ${i}`}><b><Check /></b>{text}</li>)}
+        </ul>
+      </div>
+      <h3>Sign in with Google</h3>
+      <p>
+        It uses the account of your Chrome profile. Google shows you what Quick
+        Mail may do before you agree.
+      </p>
+    </li>
+    <li data-scene style="--i: 2">
+      <div class="picture" aria-hidden="true">
+        <div class="browser">
+          <div class="bar">
+            <i></i>
+            <span><Image src={logo} alt="" width={26} densities={[1, 2, 3]} /><b>8</b></span>
+          </div>
+          <div class="page"><i></i><i></i><i></i><i></i></div>
+          <Image class="dock" src={inbox} alt="" width={150} densities={[1, 2]} />
+        </div>
+      </div>
+      <h3>Click the icon</h3>
+      <p>
+        Your email opens beside the page. Pin the icon, and you always see how
+        many are unread.
+      </p>
+    </li>
+  </ol>
+</section>
+
+<style>
+  .start {
+    padding: clamp(96px, 12vw, 180px) clamp(10px, 1.8vw, 24px) 0;
+
+    & h2 {
+      font-size: clamp(38px, 6vw, 96px);
+      letter-spacing: -0.052em;
+      text-align: center;
+    }
+  }
+
+  ol {
+    display: grid;
+    gap: clamp(10px, 1.3vw, 18px);
+    max-width: var(--width);
+    margin: clamp(38px, 5vw, 72px) auto 0;
+    padding: 0;
+    counter-reset: step;
+    list-style: none;
+
+    @media (min-width: 1000px) {
+      --wait: 0.55s;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  ol > li {
+    /* On a wide screen, one after another. */
+    --late: calc(var(--i) * var(--wait, 0s));
+
+    padding: 10px 10px 30px;
+    border-radius: var(--radius);
+    background: linear-gradient(#f5f9fe, #ecf3fc);
+    counter-increment: step;
+
+    & h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 18px 10px;
+      font-size: clamp(23px, 2vw, 29px);
+      font-weight: 550;
+      letter-spacing: -0.036em;
+      line-height: 1.15;
+
+      &::before {
+        content: counter(step);
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: #fff;
+        font-size: 17px;
+        letter-spacing: 0;
+      }
+    }
+
+    & > p {
+      padding-inline: 18px;
+      color: var(--muted);
+    }
+
+    & a {
+      color: var(--blue);
+      font-weight: 500;
+      text-underline-offset: 3px;
+    }
+  }
+
+  /* On a tablet, the picture goes beside the words. */
+  @media (min-width: 620px) and (max-width: 999px) {
+    ol > li {
+      display: grid;
+      grid-template: 1fr auto auto 1fr / 1fr 1fr;
+      column-gap: 14px;
+      padding-bottom: 10px;
+
+      & .picture {
+        grid-row: 1 / -1;
+      }
+
+      & h3 {
+        grid-area: 2 / 2;
+        margin-top: 0;
+      }
+
+      & > p {
+        grid-area: 3 / 2;
+      }
+    }
+  }
+
+  .picture {
+    display: grid;
+    place-items: center;
+    height: 270px;
+    overflow: clip;
+    border-radius: calc(var(--radius) - 8px);
+    background:
+      radial-gradient(60% 60% at 100% 0%, rgb(144 222 243 / 0.9), transparent),
+      linear-gradient(170deg, #b3d3fb, #dcecfd);
+  }
+
+  .add {
+    display: grid;
+    overflow: clip;
+    border-radius: 99px;
+    background: linear-gradient(#3a3b43, #1d1e23);
+    box-shadow:
+      inset 0 1px rgb(255 255 255 / 0.28),
+      0 24px 34px -14px rgb(27 29 34 / 0.6);
+    color: #fff;
+    font-size: 21px;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+
+    & span {
+      display: flex;
+      grid-area: 1 / 1;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 19px 32px;
+    }
+
+    & span:first-child {
+      opacity: 0;
+    }
+
+    & svg {
+      width: 22px;
+      height: 22px;
+      color: #7ee2a0;
+      stroke-width: 3;
+    }
+  }
+
+  .picture ul {
+    display: grid;
+    gap: 14px;
+    padding: 24px 28px 24px 24px;
+    border-radius: 28px;
+    list-style: none;
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    & b {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #178043;
+      color: #fff;
+    }
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 3.2;
+    }
+  }
+
+  .browser {
+    position: relative;
+    align-self: end;
+    width: 84%;
+    height: 218px;
+    overflow: clip;
+    border-radius: 18px 18px 0 0;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(38 84 150 / 0.14),
+      0 30px 60px -20px rgb(28 72 145 / 0.5);
+
+    & .bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 48px;
+      padding: 0 16px;
+      background: #dfe9f7;
+
+      & > i {
+        flex: 1;
+        height: 24px;
+        border-radius: 99px;
+        background: #fff;
+      }
+
+      & span {
+        position: relative;
+      }
+
+      & b {
+        position: absolute;
+        right: -8px;
+        bottom: -7px;
+        padding: 0 5px;
+        border-radius: 5px;
+        background: #d93025;
+        color: #fff;
+        font-size: 11px;
+        line-height: 16px;
+      }
+    }
+
+    & .page {
+      display: grid;
+      gap: 13px;
+      width: 54%;
+      padding: 24px 20px;
+
+      & i {
+        height: 13px;
+        border-radius: 99px;
+        background: #e6ecf4;
+      }
+
+      & i:nth-child(even) {
+        width: 72%;
+      }
+
+      & i:first-child {
+        height: 24px;
+        background: #cfdcec;
+      }
+    }
+
+    & :global(.dock) {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: 46%;
+      height: auto;
+      box-shadow: -1px 0 rgb(38 84 150 / 0.18);
+    }
+  }
+
+  :global([data-motion]) .start {
+    & .add {
+      animation: pushed 0.5s calc(0.5s + var(--late)) both paused;
+    }
+
+    & .add span {
+      animation: label-in 0.5s calc(0.8s + var(--late)) cubic-bezier(0.3, 1.4, 0.5, 1) both paused;
+    }
+
+    & .add span:first-child {
+      animation-name: label-out;
+    }
+
+    & .picture b {
+      animation: tick 0.5s calc(0.4s + var(--late) + var(--n, 0) * 0.28s)
+        cubic-bezier(0.3, 1.9, 0.5, 1) both paused;
+    }
+
+    & .browser b {
+      animation-delay: calc(0.2s + var(--late));
+    }
+
+    & .browser :global(.dock) {
+      animation: dock 0.8s calc(0.7s + var(--late)) cubic-bezier(0.2, 0.9, 0.3, 1) both paused;
+    }
+  }
+
+  @keyframes pushed {
+    50% {
+      scale: 0.9;
+    }
+  }
+
+  @keyframes label-in {
+    from {
+      opacity: 0;
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes label-out {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+      translate: 0 -100%;
+    }
+  }
+
+  @keyframes tick {
+    from {
+      opacity: 0;
+      scale: 0;
+    }
+  }
+
+  @keyframes dock {
+    from {
+      translate: 104%;
+    }
+  }
+</style>
