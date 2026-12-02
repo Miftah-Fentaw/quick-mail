@@ -1,69 +1,387 @@
+@import 'tailwindcss';
+
+/* Colours follow Gmail, in its light and dark themes. */
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  color-scheme: light;
 
+  --canvas: light-dark(#f6f8fc, #131314);
+  --ink: light-dark(#1f1f1f, #e3e3e3);
+  --muted: light-dark(#5f6368, #aeb3b7);
+  --line: light-dark(rgb(31 31 31 / 0.1), rgb(227 227 227 / 0.13));
+  --accent: light-dark(#0b57d0, #a8c7fa);
+  --accent-soft: light-dark(#d3e3fd, rgb(168 199 250 / 0.2));
+  --tint: light-dark(#0b57d0, #a8c7fa);
+  --on-tint: light-dark(#ffffff, #062e6f);
+  --compose: light-dark(#c2e7ff, #004a77);
+  --on-compose: light-dark(#001d35, #c2e7ff);
+  --star: #f4b400;
+  --danger: light-dark(#b3261e, #f2b8b5);
+
+  /* Cards sit still on the backdrop, so they need no blur of their own. */
+  --card: light-dark(rgb(255 255 255 / 0.76), rgb(255 255 255 / 0.06));
+  --card-hover: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.07));
+
+  --lifted: light-dark(#ffffff, #37393b);
+
+  /* Glass floats above things that move. */
+  --glass: light-dark(rgb(238 244 253 / 0.6), rgb(40 42 46 / 0.6));
+  --glass-heavy: light-dark(rgb(246 248 252 / 0.84), rgb(30 31 33 / 0.82));
+  --glass-shine: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.4));
+  --glass-rim: light-dark(rgb(31 31 31 / 0.09), rgb(255 255 255 / 0.1));
+  --glass-shadow: light-dark(rgb(60 64 67 / 0.17), rgb(0 0 0 / 0.45));
+  --lens-blur: 3px;
+
+  /* Faint washes of Google's blue, red, yellow and green. */
+  --wallpaper:
+    radial-gradient(
+      80% 42% at 5% 0%,
+      light-dark(#c9ddff, #12305e),
+      transparent 100%
+    ),
+    radial-gradient(
+      55% 34% at 106% 22%,
+      light-dark(#fbdad6, #43191a),
+      transparent 100%
+    ),
+    radial-gradient(
+      55% 34% at 104% 78%,
+      light-dark(#fdeebb, #3b2f0c),
+      transparent 100%
+    ),
+    radial-gradient(
+      75% 38% at 10% 103%,
+      light-dark(#c9ead3, #103a24),
+      transparent 100%
+    );
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='system'] {
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+/* For the "Glass effect" preference and for "Reduce transparency" in macOS. */
+:root[data-glass='off'] {
+  --card: light-dark(#ffffff, #1f1f1f);
+  --card-hover: light-dark(#f2f6fc, #2a2b2d);
+  --glass: light-dark(#eaf1fb, #282a2c);
+  --glass-heavy: light-dark(#f6f8fc, #1b1b1c);
+  --glass-shine: transparent;
+  --wallpaper: none;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-tint: var(--tint);
+  --color-on-tint: var(--on-tint);
+  --color-star: var(--star);
+  --color-danger: var(--danger);
+  --color-card-hover: var(--card-hover);
+  --color-lifted: var(--lifted);
+  --color-compose: var(--compose);
+  --color-on-compose: var(--on-compose);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100vh;
+    overflow: hidden;
   }
-  a:hover {
-    color: #747bff;
+
+  /* Chrome sizes the popup from this, and shrinks it in short windows. */
+  html.popup,
+  html.popup body {
+    width: 400px;
+    height: 560px;
   }
-  button {
-    background-color: #f9f9f9;
+
+  html.popup #root {
+    max-height: 560px;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--wallpaper) no-repeat var(--canvas);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  button,
+  a,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  option {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+}
+
+/* The same backdrop as the body, for screens that cover others. */
+@utility wallpaper {
+  background: var(--wallpaper) no-repeat var(--canvas);
+}
+
+@utility card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 0.5px var(--glass-rim);
+}
+
+/* Needs a position of its own, for the shine drawn along the edge. */
+@utility glass {
+  isolation: isolate;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 0.5px var(--glass-rim),
+    inset 0 0 10px light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.05)),
+    0 8px 24px var(--glass-shadow);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      150deg,
+      var(--glass-shine),
+      transparent 38%,
+      transparent 68%,
+      var(--glass-shine)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+/* Thicker glass for sheets and menus, where reading matters most. */
+@utility glass-heavy {
+  background: var(--glass-heavy);
+  backdrop-filter: blur(28px) saturate(1.8);
+}
+
+.lens {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+
+  [data-glass='off'] & {
+    display: none;
+  }
+}
+
+/* Email fades into the backdrop as it scrolls under floating controls. */
+@utility scroll-edge {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -14px;
+    z-index: -1;
+    background: var(--wallpaper) no-repeat var(--canvas);
+    background-size: 100vw 100vh;
+    mask: linear-gradient(rgb(0 0 0 / 0.95) 60%, transparent);
+    pointer-events: none;
+  }
+}
+
+/* Fades whichever end of a sideways scroller has more behind it. */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-start {
+  to {
+    --fade-start: 32px;
+  }
+}
+
+@keyframes fade-end {
+  from {
+    --fade-end: 32px;
+  }
+}
+
+.fade-edges {
+  mask: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+  /* Scrolling drives these. The time only has to be more than zero. */
+  animation:
+    fade-start 1s linear both,
+    fade-end 1s linear both;
+  animation-timeline: scroll(self x);
+  animation-range:
+    0 32px,
+    calc(100% - 32px) 100%;
+}
+
+/* The highlight slides between tabs by following whichever one is current. */
+.tab[aria-current] {
+  anchor-name: --current-tab;
+}
+
+.tab-highlight {
+  position: absolute;
+  position-anchor: --current-tab;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  border-radius: 999px;
+  transition: inset 0.38s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.tab-highlight,
+[data-reordering] .tab[aria-current] {
+  background: light-dark(rgb(211 227 253 / 0.92), rgb(0 74 119 / 0.85));
+  box-shadow:
+    inset 0 0.5px 0 0.5px light-dark(rgb(255 255 255 / 0.8), transparent),
+    0 1px 4px var(--glass-shadow);
+
+  [data-glass='off'] & {
+    box-shadow: none;
+  }
+}
+
+/* The highlight can't follow a tab being dragged, so the tab wears it. */
+[data-reordering] .tab-highlight {
+  visibility: hidden;
+  transition: none;
+}
+
+.tab[data-moving]:not([aria-current]) {
+  background: var(--lifted);
+  box-shadow: 0 2px 8px var(--glass-shadow);
+}
+
+/* Google's four colours around the account, spinning into place on opening. */
+.profile-ring {
+  position: relative;
+  padding: 6px;
+  border-radius: 999px;
+  transition: scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  @starting-style {
+    scale: 0.6;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 45deg,
+      #4285f4,
+      #34a853 25%,
+      #fbbc04 50%,
+      #ea4335 75%,
+      #4285f4
+    );
+    mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+    transition: rotate 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    @starting-style {
+      rotate: -300deg;
+    }
+  }
+}
+
+@utility scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.sheet {
+  transition:
+    translate 0.34s cubic-bezier(0.25, 1, 0.4, 1),
+    opacity 0.2s;
+
+  @starting-style {
+    translate: 0 48px;
+    opacity: 0;
+  }
+
+  &::backdrop {
+    background: light-dark(rgb(31 31 31 / 0.2), rgb(0 0 0 / 0.45));
+  }
+}
+
+.rise-in {
+  transition:
+    translate 0.3s cubic-bezier(0.25, 1, 0.4, 1),
+    opacity 0.18s;
+
+  @starting-style {
+    translate: 0 20px;
+    opacity: 0;
+  }
+}
+
+.pop-in {
+  transition: scale 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  @starting-style {
+    scale: 0.5;
+  }
+}
+
+.slide-in {
+  transition:
+    translate 0.32s cubic-bezier(0.25, 1, 0.4, 1),
+    opacity 0.18s;
+
+  @starting-style {
+    translate: 64px 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .rise-in,
+  .pop-in,
+  .slide-in,
+  .tab-highlight,
+  .profile-ring,
+  .profile-ring::before {
+    transition: none;
   }
 }
