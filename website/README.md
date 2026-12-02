@@ -1,7 +1,7 @@
 # Quick Mail website
 
 The homepage, privacy policy, terms and support page, at
-[quick-mails.vercel.app](https://quick-mails.vercel.app/). Built with Astro, light mode only.
+[quickmail.miftahfentaw.site](https://quickmail.miftahfentaw.site/). Built with Astro, light mode only.
 
 ```bash
 npm install
