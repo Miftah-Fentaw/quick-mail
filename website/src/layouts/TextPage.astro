@@ -1,0 +1,110 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated?: string;
+  /** Markdown pages hand over their settings like this. */
+  frontmatter?: { title: string; description: string; updated?: string };
+}
+
+const { title, description, updated } = Astro.props.frontmatter ?? Astro.props;
+---
+
+<Layout title={`${title} | Quick Mail`} description={description}>
+  <header>
+    <h1 class="words">
+      {title.split(' ').map((word, i) => <><span style={`--i: ${i}`}>{word}</span>{' '}</>)}
+    </h1>
+    {updated && <p>Last updated: {updated}</p>}
+  </header>
+  <article>
+    <slot />
+  </article>
+</Layout>
+
+<style>
+  header {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    place-content: center;
+    min-height: clamp(220px, 27vw, 370px);
+    padding: 40px 20px;
+    overflow: clip;
+    text-align: center;
+
+    /* The same blue arc as on the homepage. */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      z-index: -1;
+      width: clamp(1000px, 84%, 1140px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(#c3dcfd, #e9f2fe 14%, #fff 27%);
+      translate: -50%;
+    }
+  }
+
+  h1 {
+    font-size: clamp(40px, 5.2vw, 70px);
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  article {
+    max-width: calc(680px + 40px);
+    margin: 0 auto;
+    padding: 0 20px clamp(48px, 7vw, 96px);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+
+    & :global(h2) {
+      margin: 52px 0 12px;
+      font-size: clamp(25px, 2.4vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.032em;
+      line-height: 1.2;
+    }
+
+    & :global(h2:first-child) {
+      margin-top: 0;
+    }
+
+    & :global(p + p) {
+      margin-top: 14px;
+    }
+
+    & :global(p + ul),
+    & :global(ul + p) {
+      margin-top: 14px;
+    }
+
+    & :global(ul) {
+      display: grid;
+      gap: 10px;
+      padding-left: 22px;
+    }
+
+    & :global(li::marker) {
+      color: #6ea4e8;
+    }
+
+    & :global(strong) {
+      font-weight: 620;
+    }
+
+    & :global(a) {
+      color: var(--blue);
+      text-underline-offset: 3px;
+    }
+  }
+</style>
