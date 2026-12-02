@@ -104,6 +104,16 @@ svg {
   }
 }
 
+/* Only for screen readers, where the visible words are split into letters. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: clip;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 main {
   isolation: isolate;
   overflow-x: clip;
