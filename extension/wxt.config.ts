@@ -8,9 +8,14 @@ const MIN_CHROME = '125';
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   // A function, because .env files are read after this file is loaded.
-  manifest: () => {
+  manifest: ({ mode }) => {
+    const isForStore = mode === 'store';
     const clientId = import.meta.env.WXT_GOOGLE_CLIENT_ID;
-    const key = import.meta.env.WXT_EXTENSION_KEY;
+    // The Chrome Web Store adds its own.
+    const key = !isForStore && import.meta.env.WXT_EXTENSION_KEY;
+    if (isForStore && !clientId) {
+      throw new Error('Nobody could sign in: WXT_GOOGLE_CLIENT_ID is not set.');
+    }
     return {
       name: 'Quick Mail',
       description:
