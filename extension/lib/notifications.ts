@@ -74,6 +74,15 @@ export async function notifyAbout(
   await show(undefined, `${count} new emails`, senders.join(', '));
 }
 
+/** Takes away the ones still on screen. They show parts of email. */
+export async function clearNotifications(): Promise<void> {
+  const shown = await browser.notifications.getAll();
+  await Promise.all(
+    Object.keys(shown).map((id) => browser.notifications.clear(id)),
+  );
+  await openEmailItem.setValue(null);
+}
+
 /** Has to open the app before anything else. See Target. */
 export function openFromNotification(notificationId: string): void {
   const target = readTarget(notificationId);
