@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import ArrowUpRight from 'lucide-static/icons/arrow-up-right.svg';
+
+import miftah from '../assets/miftah.png';
+import { site } from '../site';
+import GitHubIcon from './GitHubIcon.astro';
+
+const [first, last] = site.author.name.split(' ');
+---
+
+<section class="person" aria-labelledby="person">
+  <h2 id="person">
+    <small>Made by</small>
+    <span class="name">
+      <span>{first}</span>{' '}<i><Image src={miftah} alt="" width={330} densities={[1, 1.39]} /></i>{' '}<span>{last}</span>
+    </span>
+  </h2>
+  <p>
+    Full-stack software engineer. The code of Quick Mail is open, so you can
+    check what it does with your email, tell {first} what is missing, or add it
+    yourself.
+  </p>
+  <div class="links">
+    <a class="button button-dark" href={site.author.url}>
+      Visit {first}’s website
+      <ArrowUpRight />
+    </a>
+    <a class="button button-sky" href={site.author.github}>
+      <GitHubIcon />
+      {first} on GitHub
+    </a>
+  </div>
+</section>
+
+<style>
+  .person {
+    padding: clamp(110px, 14vw, 220px) clamp(12px, 3vw, 40px) 0;
+    overflow-x: clip;
+    text-align: center;
+    view-timeline: --person;
+
+    & small {
+      display: block;
+      margin-bottom: 0.4em;
+      color: var(--muted);
+      font-size: clamp(19px, 2vw, 30px);
+      letter-spacing: -0.03em;
+    }
+
+    & > p {
+      max-width: 33em;
+      margin: clamp(26px, 3.4vw, 50px) auto 28px;
+      color: var(--muted);
+      font-size: clamp(17px, 1.5vw, 21px);
+      letter-spacing: -0.014em;
+      text-wrap: balance;
+    }
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.14em;
+    font-size: min(10.4vw, 200px);
+    font-weight: 600;
+    letter-spacing: -0.062em;
+    line-height: 1;
+
+    & i {
+      flex-shrink: 0;
+      width: 1.5em;
+      height: 0.86em;
+      overflow: clip;
+      border-radius: 99px;
+      box-shadow:
+        0 0 0 0.03em #fff,
+        0 0 0 calc(0.03em + 1px) rgb(38 84 150 / 0.2),
+        0 0.2em 0.36em -0.1em rgb(28 72 145 / 0.6);
+    }
+
+    & :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+    }
+  }
+
+  .name > span:first-child {
+    margin-right: 0.05em;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .name {
+      flex-direction: column;
+      gap: 0.1em;
+      font-size: 23vw;
+
+      & i {
+        width: 2.1em;
+        height: 1.2em;
+      }
+    }
+  }
+
+  /* The name moves apart to make room for the face. */
+  @supports (animation-timeline: view()) {
+    :global([data-motion]) .person {
+      & .name i {
+        animation: open linear both;
+        animation-timeline: --person;
+        animation-range: entry 46% cover 52%;
+      }
+
+      & .name :global(img) {
+        animation: look-up linear both;
+        animation-timeline: --person;
+        animation-range: entry 46% cover 80%;
+      }
+
+      & .name > span {
+        animation: step-in linear both;
+        animation-timeline: --person;
+        animation-range: entry 20% cover 46%;
+      }
+
+      & .name > span:last-child {
+        --side: 1;
+      }
+    }
+  }
+
+  @keyframes open {
+    from {
+      width: 0;
+      opacity: 0;
+    }
+
+    30% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes look-up {
+    from {
+      scale: 1.5;
+    }
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      translate: calc(var(--side, -1) * 18vw);
+    }
+  }
+</style>
