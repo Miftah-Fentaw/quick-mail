@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <a href="https://quick-mails.vercel.app/"><b>quick-mails.vercel.app</b></a>
+</p>
+
+<p align="center">
   <a href="#what-it-does">What it does</a> ·
   <a href="#a-day-with-it">A day with it</a> ·
   <a href="#finding-email">Finding email</a> ·
@@ -176,7 +180,7 @@ It asks for as little as it can:
 
 Google describes `gmail.modify` as including sending. It is still the smallest permission
 that can mark an email as read. The full story is in the
-[privacy policy](website/src/pages/privacy.md).
+[privacy policy](https://quick-mails.vercel.app/privacy/).
 
 ## How it works
 
@@ -283,7 +287,7 @@ The website needs no setup. Run `npm install` and `npm run dev` in `website`.
 | Folder | What is in it | Built with |
 | --- | --- | --- |
 | [`extension`](extension) | The extension itself | WXT, React, TypeScript, Tailwind CSS, TanStack Query |
-| [`website`](website) | Homepage, privacy policy and support page | Astro |
+| [`website`](website) | Homepage, privacy policy, terms and support page | Astro |
 | [`extension/store`](extension/store) | Texts, pictures and a checklist for the Chrome Web Store | |
 
 <details>
@@ -304,7 +308,7 @@ quick-mail
 │   └── store                everything for the Chrome Web Store
 ├── website
 │   └── src
-│       ├── pages            homepage, privacy policy and support
+│       ├── pages            homepage, privacy policy, terms and support
 │       ├── components       the parts of the homepage
 │       ├── scripts          starts the animations, and bends the menu's glass
 │       └── site.ts          the domain, the store link and the author
@@ -393,8 +397,7 @@ Sign out in the settings and remove it from Chrome. To take away its access too,
 - [x] Reading, searching, filtering and tidying
 - [x] Notifications and the unread number
 - [x] Side panel and popup, light and dark
-- [x] Website with a privacy policy
-- [ ] Put the website online
+- [x] [Website](https://quick-mails.vercel.app/) with a privacy policy
 - [ ] Google's verification, so that anyone can sign in without a warning
 - [ ] The Chrome Web Store
 
