@@ -1,46 +1,38 @@
-# Astro Starter Kit: Basics
+# Quick Mail website
 
-```sh
-npm create astro@latest -- --template basics
+The homepage, privacy policy and support page. Built with Astro, light mode only.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # the finished site, in dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Before it goes online
 
-## 🚀 Project Structure
+Fill in [src/site.ts](src/site.ts):
 
-Inside of your Astro project, you'll see the following folders and files:
+| Setting | What it changes |
+| --- | --- |
+| `url` | Your own domain. Search engines and shared links need it. |
+| `storeUrl` | The Chrome Web Store page. Until it is set, the homepage says "Coming to the Chrome Web Store" instead of "Add to Chrome". |
+| `email` | Optional. Shown on the support page, next to the link to GitHub. |
+| `author` | Your name, website and GitHub, shown on every page. Already filled in. |
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+Then put `dist/` on any host for static sites. Most can build it from the repository: the
+folder is `website`, the command `npm run build` and the output `dist`.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Structure
 
-## 🧞 Commands
+- `src/pages/`: the three pages. Update the date at the top of `privacy.md` when you
+  change it
+- `src/components/`: the header, the footer and the parts of the homepage
+- `src/styles/global.css`: colours, the glass and the buttons
+- `src/scripts/lens.ts`: bends what is behind the menu, like the glass in the extension
+- `src/scripts/motion.ts`: starts the animations when they come into view. With reduced
+  motion turned on, or without JavaScript, everything shows its last frame
+- `src/assets/panel/`: pictures and a clip of the real extension with a made-up mailbox
+- `public/social.png`: shown when someone shares a link
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Nothing loads from other websites. The Inter font comes from this site, and there are no
+cookies or analytics.
