@@ -1,6 +1,7 @@
 # Quick Mail website
 
-The homepage, privacy policy and support page. Built with Astro, light mode only.
+The homepage, privacy policy, terms and support page, at
+[quick-mails.vercel.app](https://quick-mails.vercel.app/). Built with Astro, light mode only.
 
 ```bash
 npm install
@@ -8,24 +9,24 @@ npm run dev      # http://localhost:4321
 npm run build    # the finished site, in dist/
 ```
 
-## Before it goes online
+## Settings
 
-Fill in [src/site.ts](src/site.ts):
+They are in [src/site.ts](src/site.ts):
 
 | Setting | What it changes |
 | --- | --- |
-| `url` | Your own domain. Search engines and shared links need it. |
+| `url` | The address of the website. Search engines and shared links need it. |
 | `storeUrl` | The Chrome Web Store page. Until it is set, the homepage says "Coming to the Chrome Web Store" instead of "Add to Chrome". |
 | `email` | Optional. Shown on the support page, next to the link to GitHub. |
 | `author` | Your name, website and GitHub, shown on every page. Already filled in. |
 
-Then put `dist/` on any host for static sites. Most can build it from the repository: the
-folder is `website`, the command `npm run build` and the output `dist`.
+It is on Vercel, but `dist/` works on any host for static sites. Most can build it from the
+repository: the folder is `website`, the command `npm run build` and the output `dist`.
 
 ## Structure
 
-- `src/pages/`: the three pages. Update the date at the top of `privacy.md` when you
-  change it
+- `src/pages/`: the four pages. Update the date at the top of `privacy.md` and `terms.md`
+  when you change them
 - `src/components/`: the header, the footer and the parts of the homepage
 - `src/styles/global.css`: colours, the glass and the buttons
 - `src/scripts/lens.ts`: bends what is behind the menu, like the glass in the extension
