@@ -1,7 +1,7 @@
 /** The few things to fill in. Everything else follows from these. */
 export const site = {
-  /** Your own domain, such as 'https://quickmail.example'. */
-  url: '',
+  /** Where the website is. */
+  url: 'https://quick-mails.vercel.app',
   /** The page in the Chrome Web Store, once it is published. */
   storeUrl: '',
   /** An address people can write to. Without one, they are sent to GitHub. */
