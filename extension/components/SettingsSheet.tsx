@@ -10,6 +10,7 @@ import {
   Sparkles,
   SunMoon,
 } from 'lucide-react';
+import { browser } from 'wxt/browser';
 
 import type { MailViewState } from '@/hooks/useMailView';
 import { usePreferences } from '@/hooks/usePreferences';
@@ -160,6 +161,20 @@ export function SettingsSheet({ mailView, onClose }: SettingsSheetProps) {
             }}
           />
         </SheetGroup>
+
+        <p className="text-center text-xs text-muted">
+          Quick Mail {browser.runtime.getManifest().version}, made by{' '}
+          <a
+            href="https://github.com/Miftah-Fentaw"
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-accent hover:underline"
+          >
+            Miftah Fentaw
+          </a>
+          <br />
+          Not made or endorsed by Google
+        </p>
       </div>
     </Sheet>
   );
