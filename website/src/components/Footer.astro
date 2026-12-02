@@ -1,0 +1,51 @@
+---
+import { site } from '../site';
+---
+
+<footer>
+  <nav aria-label="More">
+    <a href="/privacy/">Privacy policy</a>
+    <a href="/support/">Support</a>
+    <a href={site.repo}>GitHub</a>
+  </nav>
+  <p>
+    Made by <a href={site.author.url}>{site.author.name}</a>. Gmail and Google
+    Chrome are trademarks of Google LLC. Quick Mail is not made or endorsed by
+    Google.
+  </p>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+    padding: 30px max(20px, 5vw, (100% - var(--width)) / 2) 34px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+
+  a {
+    padding: 6px 0;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  p {
+    max-width: 52ch;
+  }
+</style>
