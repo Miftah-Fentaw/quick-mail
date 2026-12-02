@@ -1,0 +1,25 @@
+name: An idea
+description: Something Quick Mail could do, or do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Two things won't be added: sending email, which belongs to Gmail, and anything that needs a server. The reasons are in [CONTRIBUTING.md](https://github.com/Miftah-Fentaw/quick-mail/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation you are in, more than the solution
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?
