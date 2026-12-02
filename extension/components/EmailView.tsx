@@ -69,7 +69,7 @@ export function EmailView({
       ];
 
   return (
-    <article className="wallpaper slide-in absolute inset-0 z-40">
+    <main className="wallpaper slide-in absolute inset-0 z-40">
       <div
         key={email.id}
         // Always a scrollbar, because an email is laid out again when one comes
@@ -221,6 +221,6 @@ export function EmailView({
           </a>
         ))}
       </div>
-    </article>
+    </main>
   );
 }
