@@ -1,5 +1,5 @@
 import { ArrowUpRight, ImageOff } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 
 import { useInlineImages } from '@/hooks/useEmails';
 import { useGmailLinks } from '@/hooks/useGmailLinks';
@@ -7,6 +7,7 @@ import { useIsDark, usePreferences } from '@/hooks/usePreferences';
 import { prepareEmailHtml } from '@/lib/email-html';
 import type { EmailDetail } from '@/lib/types';
 import { EmailFrame } from './EmailFrame';
+import { ErrorBoundary } from './ErrorBoundary';
 
 /** Leaves out a full stop or bracket after the link, but not one inside it. */
 const WEB_LINK =
@@ -16,8 +17,17 @@ const NO_IMAGES = {};
 
 /** The text of an email. Give it a key, so each one starts without pictures. */
 export function EmailBody({ email }: { email: EmailDetail }) {
-  const links = useGmailLinks();
-  if (email.bodyHtml) return <HtmlBody email={email} html={email.bodyHtml} />;
+  if (email.bodyHtml) {
+    return (
+      <ErrorBoundary
+        fallback={
+          <InGmail email={email}>This email can&apos;t be shown here.</InGmail>
+        }
+      >
+        <HtmlBody email={email} html={email.bodyHtml} />
+      </ErrorBoundary>
+    );
+  }
 
   if (email.bodyText) {
     return (
@@ -42,10 +52,24 @@ export function EmailBody({ email }: { email: EmailDetail }) {
   }
 
   return (
+    <InGmail email={email}>
+      {email.snippet || 'This email has no text.'}
+    </InGmail>
+  );
+}
+
+function InGmail({
+  email,
+  children,
+}: {
+  email: EmailDetail;
+  children: ReactNode;
+}) {
+  return (
     <div className="p-4 text-sm leading-relaxed wrap-anywhere">
-      <p>{email.snippet || 'This email has no text.'}</p>
+      <p>{children}</p>
       <a
-        href={links.thread(email)}
+        href={useGmailLinks().thread(email)}
         target="_blank"
         rel="noreferrer"
         className="mt-3 inline-flex items-center gap-1 font-semibold text-accent hover:underline"
@@ -88,7 +112,11 @@ function HtmlBody({ email, html }: { email: EmailDetail; html: string }) {
         </div>
       )}
       {/* A document keeps its first policy, so different HTML needs a new one. */}
-      <EmailFrame key={safe.html} html={safe.html} />
+      <EmailFrame
+        key={safe.html}
+        html={safe.html}
+        isPaper={safe.needsPaper}
+      />
     </>
   );
 }
