@@ -9,7 +9,7 @@ import {
   getHistoryId,
   getUnreadCount,
 } from './gmail';
-import { notifyAbout } from './notifications';
+import { clearNotifications, notifyAbout } from './notifications';
 import { getPreferences, type Alerts } from './preferences';
 import { GmailError, type EmailSummary } from './types';
 
@@ -100,4 +100,5 @@ export async function forgetMail(): Promise<void> {
   await running;
   await historyItem.setValue(null);
   await showUnread(0);
+  await clearNotifications();
 }
