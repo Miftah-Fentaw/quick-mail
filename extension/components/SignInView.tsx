@@ -27,11 +27,17 @@ export function SignInView() {
           {signInError}
         </p>
       )}
-      <p className="mt-4 text-xs text-pretty text-muted">
-        Google will also mention sending email, because that comes with
-        permission to mark email as read. Quick Mail never sends anything, and
-        your email goes nowhere except this browser.
-      </p>
+      <div className="mt-4 space-y-2 text-xs text-pretty text-muted">
+        <p>
+          Quick Mail uses this to show your email here, and to mark, star,
+          archive or delete it when you do. Your email goes straight from Google
+          to this browser and nowhere else.
+        </p>
+        <p>
+          Google will also mention sending email, because that comes with
+          permission to mark email as read. Quick Mail never sends anything.
+        </p>
+      </div>
     </main>
   );
 }
