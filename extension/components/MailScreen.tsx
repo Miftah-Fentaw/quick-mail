@@ -126,6 +126,7 @@ export function MailScreen() {
         inert={!!openEmail}
         className="scroll-slim flex h-full flex-col overflow-y-auto"
       >
+        <h1 className="sr-only">Quick Mail</h1>
         <header className="scroll-edge sticky top-0 z-20 shrink-0 space-y-2 p-3 pb-2">
           <div className="flex items-center gap-2">
             <SearchBox
