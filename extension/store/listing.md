@@ -59,7 +59,9 @@ package)
 `images/promo-small.png` and `images/promo-marquee.png`. They show the real app with a
 made-up mailbox.
 
-**Homepage and support:** your website, and its `/support/` page.
+**Homepage:** https://quick-mails.vercel.app/
+
+**Support:** https://quick-mails.vercel.app/support/
 
 ## Privacy practices
 
@@ -91,7 +93,23 @@ too.
 **Certify** all the statements below that. They are true: no data is sold or passed on,
 used for anything else, or used for credit.
 
-**Privacy policy:** the `/privacy/` page of your website.
+**Privacy policy:** https://quick-mails.vercel.app/privacy/
+
+## Test instructions
+
+> No special account is needed. Any Google account with Gmail works.
+>
+> 1. Use Google Chrome, signed in to a profile with a Google account.
+> 2. Click the Quick Mail icon. The side panel opens. Click "Sign in with Google" and allow
+>    both permissions.
+> 3. If Google says it hasn't verified the app, click "Advanced" and continue. Google's
+>    verification isn't finished yet.
+> 4. The inbox appears. Open an email, search for one, and use the buttons to star, archive
+>    or delete it. "Undo" takes it back.
+>
+> Compose and reply open Gmail in a new tab. The extension never sends email.
+
+Leave out step 3 once Google has verified it.
 
 ## Google verification
 
