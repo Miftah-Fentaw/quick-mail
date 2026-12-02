@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+
+import logo from '../assets/logo.png';
+import { site } from '../site';
+import GitHubIcon from './GitHubIcon.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  { href: '/#features', label: 'Features' },
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/support/', label: 'Support' },
+];
+---
+
+<header class="glass" data-lens>
+  <a class="name" href="/">
+    <Image src={logo} alt="" width={30} densities={[1, 2, 3]} loading="eager" />
+    <span>Quick Mail</span>
+  </a>
+  <nav aria-label="Main">
+    {
+      links.map(({ href, label }) => (
+        <a
+          href={href}
+          aria-current={href.replace(/\/$/, '') === path ? 'page' : undefined}
+        >
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="end">
+    <a class="square" href={site.repo} aria-label="Quick Mail on GitHub">
+      <GitHubIcon />
+    </a>
+    {
+      site.storeUrl && (
+        <a class="button button-dark get" href={site.storeUrl}>
+          Add to Chrome
+        </a>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 14px;
+    view-transition-name: menu;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: min(900px, 100% - 2 * clamp(10px, 2.4vw, 28px));
+    height: 62px;
+    margin: clamp(10px, 1.6vw, 20px) auto 0;
+    padding: 0 10px 0 22px;
+    border-radius: 99px;
+    background: rgb(242 247 254 / 0.78);
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    justify-self: start;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  nav a {
+    padding: 9px 15px;
+    border-radius: 99px;
+    color: #39414c;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+
+    &:hover,
+    &[aria-current] {
+      background: rgb(255 255 255 / 0.75);
+      color: var(--ink);
+    }
+  }
+
+  .end {
+    display: flex;
+    gap: 8px;
+    justify-self: end;
+  }
+
+  .square {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 99px;
+    background: rgb(27 40 64 / 0.07);
+    transition: background 0.2s;
+
+    &:hover {
+      background: rgb(27 40 64 / 0.13);
+    }
+
+    & :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .get {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 680px) {
+    header {
+      grid-template-columns: 1fr auto auto;
+      gap: 4px;
+      height: 56px;
+      padding: 0 7px 0 16px;
+    }
+
+    .name {
+      gap: 9px;
+      font-size: 17px;
+    }
+
+    nav a {
+      padding: 9px 7px;
+    }
+
+    nav a:first-child,
+    .get {
+      display: none;
+    }
+  }
+
+  @media (max-width: 365px) {
+    .name span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: clip;
+      clip-path: inset(50%);
+    }
+  }
+</style>
