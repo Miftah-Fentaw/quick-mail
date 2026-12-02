@@ -1,0 +1,55 @@
+---
+import ArrowDown from 'lucide-static/icons/arrow-down.svg';
+
+import { site } from '../site';
+import GitHubIcon from './GitHubIcon.astro';
+
+interface Props {
+  /** At the end of the page there is nothing left to see. */
+  isLast?: boolean;
+}
+
+const { isLast } = Astro.props;
+---
+
+<div class="actions">
+  {
+    site.storeUrl ? (
+      <>
+        <a class="button button-dark" href={site.storeUrl}>
+          Add to Chrome
+        </a>
+        {!isLast && (
+          <a class="button button-sky" href="/#features">
+            <ArrowDown />
+            See how it works
+          </a>
+        )}
+      </>
+    ) : (
+      <>
+        {!isLast && (
+          <a class="button button-dark" href="/#features">
+            See how it works
+          </a>
+        )}
+        <a
+          class:list={['button', isLast ? 'button-dark' : 'button-sky']}
+          href={site.repo}
+        >
+          <GitHubIcon />
+          View the code
+        </a>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>
