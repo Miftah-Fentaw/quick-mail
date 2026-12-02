@@ -1,6 +1,50 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'wxt';
 
-// See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
+/** The first version with everything style.css uses (anchor positioning). */
+const MIN_CHROME = '125';
+
+// See https://wxt.dev/api/config.html
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
+  // A function, because .env files are read after this file is loaded.
+  manifest: () => {
+    const clientId = import.meta.env.WXT_GOOGLE_CLIENT_ID;
+    const key = import.meta.env.WXT_EXTENSION_KEY;
+    return {
+      name: 'Quick Mail',
+      description:
+        'Read, search, filter and tidy your Gmail from the toolbar.',
+      minimum_chrome_version: MIN_CHROME,
+      permissions: [
+        'alarms',
+        'identity',
+        'notifications',
+        'sidePanel',
+        'storage',
+      ],
+      host_permissions: ['https://gmail.googleapis.com/*'],
+      // Chrome refuses to load an empty client ID or key, so leave them out.
+      ...(key && { key }),
+      ...(clientId && {
+        oauth2: {
+          client_id: clientId,
+          scopes: [
+            // The smallest one that can mark email as read.
+            'https://www.googleapis.com/auth/gmail.modify',
+            // For the user's photo.
+            'https://www.googleapis.com/auth/userinfo.profile',
+          ],
+        },
+      }),
+    };
+  },
+  // Google sign-in needs your own Chrome profile, not the blank one that the
+  // dev server would open. Load .output/chrome-mv3-dev there instead.
+  webExt: { disabled: true },
+  vite: () => ({
+    // Only Chrome runs this, so leave modern CSS as it is written.
+    plugins: [tailwindcss({ optimize: false })],
+    build: { cssTarget: `chrome${MIN_CHROME}` },
+  }),
 });
