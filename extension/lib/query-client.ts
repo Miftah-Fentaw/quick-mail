@@ -7,6 +7,8 @@ import {
 import type { PersistedClient } from '@tanstack/react-query-persist-client';
 import { browser } from 'wxt/browser';
 
+import { accountItem } from './auth';
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -66,7 +68,11 @@ export const persister = createAsyncStoragePersister({
       const stored = await browser.storage.session.get(key);
       return (stored[key] as string | undefined) ?? null;
     },
-    setItem: (key, value) => browser.storage.session.set({ [key]: value }),
+    setItem: async (key, value) => {
+      // Saving runs a moment late, which can be after signing out.
+      if (!(await accountItem.getValue())) return;
+      await browser.storage.session.set({ [key]: value });
+    },
     removeItem: (key) => browser.storage.session.remove(key),
   },
   serialize: (client) => JSON.stringify(tidy(client)),
