@@ -1,16 +1,23 @@
 {
   "name": "quick-mail-extension",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Browse, search and filter Gmail from the Chrome toolbar",
+  "description": "Read, search, filter and tidy Gmail from the Chrome toolbar",
+  "author": {
+    "name": "Miftah Fentaw",
+    "url": "https://www.miftahfentaw.site/"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Miftah-Fentaw/quick-mail.git",
+    "directory": "extension"
+  },
   "type": "module",
   "scripts": {
     "dev": "wxt",
-    "dev:firefox": "wxt -b firefox",
     "build": "wxt build",
-    "build:firefox": "wxt build -b firefox",
-    "zip": "wxt zip",
-    "zip:firefox": "wxt zip -b firefox",
+    "zip": "wxt zip --mode store",
     "compile": "tsc --noEmit",
     "postinstall": "wxt prepare",
     "key": "node scripts/generate-key.mjs",
