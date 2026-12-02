@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://quick-mails.vercel.app/"><b>quick-mails.vercel.app</b></a>
+  <a href="https://quickmail.miftahfentaw.site/"><b>quickmail.miftahfentaw.site</b></a>
 </p>
 
 <p align="center">
@@ -180,7 +180,7 @@ It asks for as little as it can:
 
 Google describes `gmail.modify` as including sending. It is still the smallest permission
 that can mark an email as read. The full story is in the
-[privacy policy](https://quick-mails.vercel.app/privacy/).
+[privacy policy](https://quickmail.miftahfentaw.site/privacy/).
 
 ## How it works
 
@@ -397,7 +397,7 @@ Sign out in the settings and remove it from Chrome. To take away its access too,
 - [x] Reading, searching, filtering and tidying
 - [x] Notifications and the unread number
 - [x] Side panel and popup, light and dark
-- [x] [Website](https://quick-mails.vercel.app/) with a privacy policy
+- [x] [Website](https://quickmail.miftahfentaw.site/) with a privacy policy
 - [ ] Google's verification, so that anyone can sign in without a warning
 - [ ] The Chrome Web Store
 
