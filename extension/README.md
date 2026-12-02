@@ -73,6 +73,7 @@ Sign-in uses the account of your Chrome profile and only works in Google Chrome.
 npm run dev      # rebuilds on save, load .output/chrome-mv3-dev in Chrome
 npm run compile  # type-check
 npm run build    # production build in .output/chrome-mv3
+npm run zip      # package for the Chrome Web Store, in .output
 ```
 
 Both builds have the same extension ID, so load one at a time.
@@ -80,6 +81,11 @@ Both builds have the same extension ID, so load one at a time.
 The icons, logo and splash animation in `public/` are made from the two files in
 `assets/`. To change them, replace those files and run `npm run images` (needs
 ffmpeg).
+
+## Publish
+
+Follow [store/checklist.md](store/checklist.md). The texts and pictures for the Chrome
+Web Store are in the same folder.
 
 ## Structure
 
@@ -91,6 +97,7 @@ ffmpeg).
 - `hooks/`: account, preferences, data fetching and view state
 - `lib/auth.ts`: Google tokens and who is signed in
 - `lib/gmail.ts`, `lib/gmail-parse.ts`: Gmail API client
+- `lib/email-html.ts`, `components/EmailFrame.tsx`: showing HTML email safely
 - `lib/mail-actions.ts`, `lib/mail-cache.ts`: changing email, and showing it at once
 - `lib/new-mail.ts`, `lib/notifications.ts`, `lib/badge.ts`: what happens when
   email arrives
@@ -103,8 +110,14 @@ ffmpeg).
 ## Privacy
 
 Requests only go to Google: `gmail.googleapis.com` for email, and
-`www.googleapis.com` and `googleusercontent.com` for your photo. Lists are cached in
-`chrome.storage.session`, which is held in memory, so Quick Mail never writes email
-to disk. Notifications show the sender, subject and first words, and your computer
-may keep those in its notification history. The signed-in address, saved tabs and
-preferences are kept in `chrome.storage.local`.
+`www.googleapis.com` and `googleusercontent.com` for your photo. The one exception is
+pictures inside email, which come from the sender's website. They stay hidden until you
+click **Show pictures** or turn on **Always show pictures**.
+
+HTML email is cleaned with DOMPurify and shown in a frame that can't run scripts, send
+forms or load anything but those pictures.
+
+Lists are cached in `chrome.storage.session`, which is held in memory, so Quick Mail
+never writes email to disk. Notifications show the sender, subject and first words, and
+your computer may keep those in its notification history. The signed-in address, saved
+tabs and preferences are kept in `chrome.storage.local`.
