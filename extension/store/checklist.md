@@ -3,7 +3,7 @@
 The text to paste is in [listing.md](listing.md) and the pictures in [images/](images/).
 The homepage and privacy policy are in [website](../../website/README.md).
 
-Checked against Google's documentation on 2 December 2026. Links are at the end.
+Checked against Google's documentation on 3 December 2026. Links are at the end.
 
 ## First: who is it for?
 
@@ -13,30 +13,33 @@ That decides how much work publishing is.
 | | Just you and people you know | Anyone |
 | --- | --- | --- |
 | Google's verification | Not needed | Needed. Google estimates 6 weeks |
-| Website on your own domain | Not needed for Google | Needed |
+| Website with a privacy policy and terms | Needed | Needed |
+| Your own domain, verified | Not needed | Needed |
 | What people see when signing in | A warning that Google hasn't verified the app | No warning |
 | How many people | 100 in total | No limit |
 
 The limit of 100 is for the whole life of the Google Cloud project and can't be reset.
 So if you want anyone to use it, finish the verification before you share it widely.
 
-For yourself only, do step 4.3 and stop there. That ends the weekly sign-ins.
+For yourself only, do steps 4.3 and 4.4 and stop there. That ends the weekly sign-ins.
 
 ## 1. Put up a website
 
-If it is only for people you know, you just need the privacy policy somewhere online,
-such as on GitHub, because the store asks for a link to it.
-
-- [ ] Get a domain and verify it in
-      [Search Console](https://search.google.com/search-console), with the same Google
-      account as your Google Cloud project. An address on GitHub or the Chrome Web
-      Store can't be verified as yours.
-- [ ] Put the domain in `website/src/site.ts` as `url`. Add an `email` too if people may
-      write to you. Otherwise the support page sends them to GitHub.
-- [ ] Read `website/src/pages/privacy.md`. It speaks in your name.
-- [ ] Put the website online. Any host for static sites works: the folder is `website`,
-      the command `npm run build` and the output `dist`.
-- [ ] Connect your domain to it, and check that `/`, `/privacy/` and `/support/` open.
+- [x] Put the website online: <https://quick-mails.vercel.app/>.
+- [x] Put the address in `website/src/site.ts` as `url`.
+- [ ] Add an `email` there too if people may write to you. Otherwise the support page
+      sends them to GitHub.
+- [ ] Read `privacy.md` and `terms.md` in `website/src/pages`. They speak in your name.
+- [ ] Connect a domain of your own. Google wants "a verified domain you own", and people with
+      a `vercel.app` address
+      [got stuck](https://discuss.google.dev/t/396107) even after Search Console had
+      accepted it. In Vercel, go to **Settings** > **Domains**, add an address such as
+      `quickmail.miftahfentaw.site`, and make the DNS record it shows where you bought the
+      domain. Don't let it redirect, because Google doesn't allow that for the homepage.
+- [ ] Check that `/`, `/privacy/`, `/terms/` and `/support/` open there.
+- [ ] Verify the domain in [Search Console](https://search.google.com/search-console) as a
+      **Domain**, with the same Google account as your Google Cloud project.
+- [ ] Change `url` in `website/src/site.ts` and the addresses in [listing.md](listing.md).
 
 The homepage already has what Google looks for: what Quick Mail does, why it asks for each
 permission and a link to the privacy policy, all without signing in.
@@ -45,6 +48,15 @@ permission and a link to the privacy policy, all without signing in.
 
 - [ ] [Register](https://chrome.google.com/webstore/devconsole) and pay the one-time
       fee. The email address of the account can't be changed later.
+- [ ] Turn on [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification)
+      for that Google account. The store doesn't let you publish without it.
+- [ ] On the **Account** page, fill in the publisher name and a contact email, and click
+      the link that Google sends to it. **Everyone can see the contact email** on the
+      extension's page, so use one you don't mind sharing. It can be a different one from
+      the account's.
+- [ ] Say whether you are a trader. The European Union asks for this. A trader offers
+      something as part of their business or profession, and has to show a verified name
+      and contact details. Only you can answer it.
 
 ## 3. Get the final extension ID
 
@@ -53,30 +65,30 @@ client was made for. So upload first, without publishing.
 
 - [ ] Run `npm run zip`. It makes `.output/quick-mail-extension-1.0.0-chrome-store.zip`.
 - [ ] In the dashboard, click **Add new item** and upload it. **Don't submit it yet.**
-- [ ] On the **Package** tab, click **View public key**. Copy what is between the BEGIN
-      and END lines, remove the line breaks, and put it in `.env.local` as
-      `WXT_EXTENSION_KEY`. Keep a copy of the old one.
-- [ ] Run `npm run build`, remove Quick Mail from `chrome://extensions` and load
-      `.output/chrome-mv3` again. Its ID should now match the one in the dashboard.
+- [ ] Copy the **Item ID**, the 32 letters near the top.
 
-A new ID counts as a new extension, so you sign in once more, and your settings and
-saved tabs start fresh.
+Your own copy in `chrome://extensions` keeps its old ID and its old client, so you can go on
+working on it. The one from the store counts as another extension, with its own sign-in and
+settings.
 
 ## 4. Set up Google for the public
 
 In the [Google Auth platform](https://console.cloud.google.com/auth):
 
 1. [ ] **Clients** > **Create client** > **Chrome Extension**, with the new ID as
-       **Item ID**. Put the client ID in `.env.local` as `WXT_GOOGLE_CLIENT_ID`.
+       **Item ID**. Put the client ID in a new file, `.env.store.local`, as
+       `WXT_GOOGLE_CLIENT_ID`. Only `npm run zip` reads it, and it isn't committed.
 2. [ ] Run `npm run zip` again and upload it on the **Package** tab. If the dashboard
        wants a higher version, raise `version` in `package.json`.
-3. [ ] **Audience** > **Publish app**. While it says "Testing", only your test users can
+3. [ ] **Branding**: name, logo, homepage, privacy policy (`/privacy/`), terms of service
+       (`/terms/`), and your domain as authorized domain, without `quickmail.` in front.
+       Google needs all of these before it lets you publish. The check of the name and logo
+       takes 2 to 3 working days.
+4. [ ] **Audience** > **Publish app**. While it says "Testing", only your test users can
        sign in, and only for 7 days at a time.
 
 Only if it is for anyone:
 
-4. [ ] **Branding**: name, logo, homepage, privacy policy and your domain. This has its
-       own check, which takes 2 to 3 working days.
 5. [ ] **Data Access**: both permissions, with the reasons from [listing.md](listing.md).
 6. [ ] Record the video described in [listing.md](listing.md) and put it on YouTube as
        **Unlisted**.
@@ -104,10 +116,14 @@ decides that during the verification.
       `public/icon/128.png` and the five screenshots. The two promo images are optional.
 - [ ] **Privacy practices**: the answers from [listing.md](listing.md) and the link to
       your privacy policy.
-- [ ] **Distribution**: free, all countries. Choose **Unlisted** if only people with the
-      link should find it.
-- [ ] **Submit for review**. Turn off publishing automatically if Google hasn't finished
-      verifying yet. After the review you have 30 days to publish.
+- [ ] **Test instructions**: the text from [listing.md](listing.md). It isn't required, but
+      a reviewer who is stopped by the sign-in can't see anything else.
+- [ ] Check that step 4.4 is done. While Google says "Testing", the reviewer can't sign in.
+- [ ] **Distribution**: free, all regions. Choose **Unlisted** until Google has verified
+      Quick Mail. Anyone with the link can then install it, but nobody finds it by
+      searching, which keeps you under the 100 people.
+- [ ] **Submit for review**.
+- [ ] Once Google has verified it, change **Unlisted** to **Public** and submit again.
 - [ ] Once it is published, put its address in `website/src/site.ts` as `storeUrl`. The
       homepage then says **Add to Chrome**.
 
@@ -123,6 +139,8 @@ decides that during the verification.
 
 - Google: [restricted permissions](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification),
   [what verification needs](https://support.google.com/cloud/answer/13464321),
+  [the homepage](https://support.google.com/cloud/answer/13807376),
+  [name, logo and links](https://support.google.com/cloud/answer/15549049),
   [how long it takes](https://support.google.com/cloud/answer/13463817),
   [testing, publishing and the limit of 100](https://support.google.com/cloud/answer/15549945),
   [personal use](https://support.google.com/cloud/answer/7454865),
@@ -131,5 +149,9 @@ decides that during the verification.
   [extension ID and key](https://developer.chrome.com/docs/extensions/reference/manifest/key),
   [pictures](https://developer.chrome.com/docs/webstore/images),
   [privacy answers](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy),
+  [your account](https://developer.chrome.com/docs/webstore/set-up-account),
+  [2-Step Verification](https://developer.chrome.com/docs/webstore/program-policies/two-step-verification),
+  [traders](https://developer.chrome.com/docs/webstore/program-policies/trader-disclosure),
+  [who can see it](https://developer.chrome.com/docs/webstore/cws-dashboard-distribution),
   [privacy rules of 2026](https://developer.chrome.com/blog/cws-policy-updates-2026),
   [Google's names and logos](https://developer.chrome.com/docs/webstore/branding)
