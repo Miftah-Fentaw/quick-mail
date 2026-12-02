@@ -1,0 +1,88 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { site } from '../site';
+---
+
+<TextPage
+  title="Support"
+  description="Answers about notifications, signing in and accounts in Quick Mail, and how to reach us."
+>
+  <h2>There are no notifications</h2>
+  <p>
+    Open the settings by clicking your photo in Quick Mail, and look at
+    <strong>Notifications</strong>. If that is on, allow Google Chrome in the
+    notification settings of your computer. New email takes about a minute to
+    show up.
+  </p>
+
+  <h2>I can’t see the icon or its number</h2>
+  <p>
+    Click the puzzle piece at the top of Chrome and pin Quick Mail. If the number
+    is missing, turn on <strong>Unread number on the icon</strong> in the
+    settings. It counts the unread email in your inbox.
+  </p>
+
+  <h2>It asks me to sign in again</h2>
+  <p>
+    Google ends a sign-in when you change your password or take away Quick Mail’s
+    access, and sometimes after an update. Sign in once more and everything is
+    back, including your tabs.
+  </p>
+
+  <h2>It shows the wrong account</h2>
+  <p>
+    Quick Mail uses the Google account of your Chrome profile. For another
+    account, switch to the Chrome profile that belongs to it. Each profile has
+    its own Quick Mail.
+  </p>
+
+  <h2>I want a small window instead</h2>
+  <p>
+    Turn off <strong>Fill the right side</strong> in the settings. Quick Mail then
+    opens as a popup under its icon.
+  </p>
+
+  <h2>Pictures are missing from an email</h2>
+  <p>
+    Pictures from the web are hidden, because loading them can tell the sender
+    that you opened the email. Click <strong>Show pictures</strong> above the
+    email, or turn on <strong>Always show pictures</strong> in the settings.
+  </p>
+
+  <h2>Reply and compose open Gmail</h2>
+  <p>
+    That is on purpose. Quick Mail is for reading and tidying, and never sends
+    email itself.
+  </p>
+
+  <h2>Where did my deleted email go?</h2>
+  <p>
+    To the trash in Gmail, which keeps it for 30 days. Quick Mail can’t delete
+    email permanently.
+  </p>
+
+  <h2>How do I stop using it?</h2>
+  <p>
+    Sign out in the settings, then remove Quick Mail from Chrome. To also take
+    away its access to your Google account, go to <a
+      href="https://myaccount.google.com/connections"
+      >myaccount.google.com/connections</a>.
+  </p>
+
+  <h2 id="contact">Something else?</h2>
+  {
+    site.email && (
+      <p>
+        Write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    )
+  }
+  <p>
+    {site.email ? 'You can also open' : 'Open'}
+    <a href={`${site.repo}/issues`}>an issue on GitHub</a>. Anyone can read those,
+    so leave out email addresses and anything from your mailbox.
+  </p>
+  <p>
+    Quick Mail is made by <a href={site.author.url}>{site.author.name}</a>.
+  </p>
+</TextPage>
