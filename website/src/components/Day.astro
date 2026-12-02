@@ -1,0 +1,474 @@
+---
+import invoice from '../assets/panel/day-invoice.webp';
+import morning from '../assets/panel/day-morning.webp';
+import night from '../assets/panel/day-night.webp';
+import undo from '../assets/panel/day-undo.webp';
+import Panel from './Panel.astro';
+
+/** The times are the ones in the pictures. */
+const moments = [
+  {
+    sky: 'dawn',
+    time: '8:52 AM',
+    hour: 8,
+    title: 'In the morning, see what came in',
+    text: 'Skim the night’s email beside your calendar. Unread ones are bold, and the icon already told you how many there are.',
+    image: morning,
+    alt: 'The inbox at 8:52 in the morning, with seven unread emails at the top',
+  },
+  {
+    sky: 'noon',
+    time: '11:52 AM',
+    hour: 11,
+    title: 'In a call, find it while they talk',
+    text: 'Someone asks what the hosting costs. Type “invoice”, open it and read out the amount, with the call still in front of you.',
+    image: invoice,
+    alt: 'An invoice from Cloudpier for 42 dollars, open in Quick Mail',
+  },
+  {
+    sky: 'late',
+    time: '3:52 PM',
+    hour: 15,
+    title: 'In the afternoon, clear the pile',
+    text: 'Pick what you are done with and archive it together. Picked one too many? Undo brings them all back.',
+    image: undo,
+    alt: 'The inbox after archiving, with the notice “3 archived” and a button to undo it',
+  },
+  {
+    sky: 'night',
+    time: '11:52 PM',
+    hour: 23,
+    title: 'At night, nothing is waiting',
+    text: 'The dark theme is easy on tired eyes. And all you did today is already in Gmail, on your phone too.',
+    image: night,
+    alt: 'The dark theme, with the words “You’re all caught up”',
+  },
+];
+
+const MINUTES = 52;
+/** Where the hands of the clock start and stop, in degrees. */
+const hands = (index: number) => {
+  const to = moments[index].hour;
+  const from = moments[index - 1]?.hour ?? 5;
+  const angle = (hour: number) => (hour + MINUTES / 60) * 30;
+  return [
+    `--hour-from: ${angle(from)}deg`,
+    `--hour: ${angle(to)}deg`,
+    `--minute-from: ${MINUTES * 6}deg`,
+    `--minute: ${MINUTES * 6 + (to - from) * 360}deg`,
+  ].join('; ');
+};
+
+const heading = 'Morning to midnight';
+/** The colours of the sky, from the first letter to the last. */
+const sky = ['#e4622f', '#df5a8a', '#7468e6', '#1f78e0', '#123f96', '#141b3f'];
+const letters = [...heading].map((letter, i) => {
+  const place = (i / (heading.length - 1)) * (sky.length - 1);
+  const left = Math.min(Math.floor(place), sky.length - 2);
+  const share = Math.round((place - left) * 100);
+  return {
+    letter,
+    style: `--i: ${i}; color: color-mix(in oklab, ${sky[left + 1]} ${share}%, ${sky[left]})`,
+  };
+});
+const words = heading.split(' ').map((word, i, all) => {
+  const start = all.slice(0, i).join(' ').length + (i > 0 ? 1 : 0);
+  return letters.slice(start, start + word.length);
+});
+---
+
+<section class="day" id="day" aria-labelledby="day-title">
+  <h2 id="day-title">
+    <span class="sr">{heading}</span>
+    <span class="big" aria-hidden="true">
+      {words.map((word) => <span>{word.map(({ letter, style }) => <i style={style}>{letter}</i>)}</span>)}
+    </span>
+  </h2>
+  <p class="lead">One ordinary day, with your email beside it.</p>
+
+  <ol>
+    {
+      moments.map(({ sky, time, title, text, image, alt }, i) => (
+        <li class={sky} style={`--i: ${i}`}>
+          <i class="sun" />
+          <i class="clouds" />
+          <div class="text">
+            <p class="clock" style={hands(i)}>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" />
+                <path class="hour" d="M24 25V13.5" />
+                <path class="minute" d="M24 25V8" />
+              </svg>
+              {time}
+            </p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+          <Panel image={image} width={380} alt={alt} />
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .day {
+    padding-top: clamp(96px, 13vw, 200px);
+    view-timeline: --day-section;
+  }
+
+  .big {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.22em;
+    padding-inline: 12px;
+    font-size: clamp(60px, 10.6vw, 210px);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    text-align: center;
+
+    & > span {
+      /* Room for the tail of the g, and none to see letters waiting below. */
+      padding: 0.04em 0.06em 0.2em 0;
+      overflow: clip;
+      white-space: nowrap;
+    }
+
+    & i {
+      display: inline-block;
+      font-style: normal;
+    }
+  }
+
+  .lead {
+    margin: clamp(4px, 1vw, 14px) 20px clamp(36px, 5vw, 72px);
+    color: var(--muted);
+    font-size: clamp(18px, 1.7vw, 24px);
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  ol {
+    max-width: calc(var(--width) + 40px);
+    margin: 0 auto;
+    padding: 0 clamp(10px, 1.8vw, 24px);
+    list-style: none;
+    view-timeline: --day;
+  }
+
+  /* Each part of the day slides over the one before. */
+  li {
+    --pad: clamp(24px, 5.4vw, 80px);
+
+    position: sticky;
+    top: calc(90px + var(--i) * 12px);
+    isolation: isolate;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(24px, 5vw, 80px);
+    height: clamp(500px, 100svh - 150px, 720px);
+    padding: 0 var(--pad);
+    overflow: clip;
+    border-radius: var(--radius);
+    background: var(--sky);
+    box-shadow: 0 -20px 50px -30px rgb(28 72 145 / 0.35);
+    transform-origin: 50% 0;
+
+    & + & {
+      margin-top: 60px;
+    }
+  }
+
+  .dawn {
+    --sky: linear-gradient(175deg, #bcd8fb, #ffe0cd 52%, #ffc7a8);
+    --sun: #ff9d69;
+    --sun-x: 34%;
+    --sun-y: 76%;
+  }
+
+  .noon {
+    --sky: linear-gradient(175deg, #8fc2fb, #d9ebfe 80%);
+    --sun: #fff3bf;
+    --sun-x: 50%;
+    --sun-y: 12%;
+  }
+
+  .late {
+    --sky: linear-gradient(175deg, #a9c9f7, #ffdfa6 58%, #ffc58f);
+    --sun: #ffb13d;
+    --sun-x: 46%;
+    --sun-y: 64%;
+  }
+
+  .night {
+    --sky: linear-gradient(175deg, #0c1230, #1c2c62 70%, #31488a);
+    --sun: #f4f1dd;
+    --sun-x: 45%;
+    --sun-y: 16%;
+    --sun-from: 110px;
+
+    color: #fff;
+
+    & .text p {
+      color: #cdd8f2;
+    }
+  }
+
+  .sun {
+    position: absolute;
+    top: var(--sun-y);
+    left: var(--sun-x);
+    z-index: -1;
+    width: clamp(90px, 12vw, 170px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow:
+      0 0 60px 10px var(--sun),
+      0 0 160px 60px color-mix(in srgb, var(--sun) 60%, transparent);
+  }
+
+  .night .sun {
+    width: clamp(60px, 7vw, 100px);
+    background: radial-gradient(circle at 30% 38%, #d9d5bd 0 11%, transparent 12%),
+      radial-gradient(circle at 64% 62%, #dfdbc5 0 15%, transparent 16%),
+      radial-gradient(circle at 62% 24%, #e2dfcb 0 7%, transparent 8%), var(--sun);
+    box-shadow: 0 0 90px 12px rgb(244 241 221 / 0.35);
+  }
+
+  .clouds {
+    position: absolute;
+    inset: 0 -20%;
+    z-index: -1;
+    background:
+      radial-gradient(24% 11% at 16% 84%, rgb(255 255 255 / 0.85), transparent),
+      radial-gradient(20% 9% at 44% 92%, rgb(255 255 255 / 0.7), transparent),
+      radial-gradient(22% 10% at 74% 30%, rgb(255 255 255 / 0.6), transparent);
+  }
+
+  /* Stars instead. */
+  .night .clouds {
+    background:
+      radial-gradient(circle, #fff 1.2px, transparent 1.8px) 0 0 / 190px 170px,
+      radial-gradient(circle, rgb(255 255 255 / 0.7) 0.9px, transparent 1.5px) 70px 40px / 130px 210px,
+      radial-gradient(circle, rgb(255 255 255 / 0.5) 0.8px, transparent 1.4px) 20px 90px / 90px 110px;
+    mask: linear-gradient(#000, transparent 80%);
+  }
+
+  .text {
+    align-self: center;
+    max-width: 560px;
+    padding-bottom: 20px;
+
+    & h3 {
+      margin: 22px 0 16px;
+      font-size: clamp(32px, 4.5vw, 64px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    & p {
+      max-width: 27em;
+      color: #37414e;
+      font-size: clamp(17px, 1.5vw, 20px);
+      letter-spacing: -0.012em;
+      line-height: 1.5;
+    }
+  }
+
+  .text .clock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    & svg {
+      width: 48px;
+      height: 48px;
+      fill: rgb(255 255 255 / 0.72);
+      stroke: #1b1d22;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    & circle {
+      stroke: rgb(255 255 255 / 0.95);
+      stroke-width: 2;
+    }
+
+    & path {
+      transform-origin: 24px 24px;
+    }
+
+    & .hour {
+      rotate: var(--hour);
+    }
+
+    & .minute {
+      rotate: var(--minute);
+      stroke: var(--blue);
+      stroke-width: 2.4;
+    }
+  }
+
+  li :global(.panel) {
+    flex-shrink: 0;
+    width: min(380px, 42%);
+    margin-top: clamp(28px, 4.4vw, 56px);
+  }
+
+  /* The notice to undo it is at the bottom. */
+  .late :global(.panel) {
+    align-self: flex-end;
+    margin: 0 0 clamp(24px, 3.4vw, 44px);
+  }
+
+  @media (max-width: 767px) {
+    li {
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      height: clamp(560px, 100svh - 110px, 760px);
+      padding: 24px 22px 0;
+    }
+
+    li + li {
+      margin-top: 40px;
+    }
+
+    /* In the corner, away from the words. */
+    .sun,
+    .night .sun {
+      top: 18px;
+      left: auto;
+      right: 22px;
+      width: 54px;
+      box-shadow: 0 0 40px 8px color-mix(in srgb, var(--sun) 60%, transparent);
+    }
+
+    .text {
+      align-self: stretch;
+      padding: 0;
+
+      & h3 {
+        margin: 14px 0 10px;
+      }
+    }
+
+    .text .clock {
+      font-size: 16px;
+
+      & svg {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    li :global(.panel),
+    .late :global(.panel) {
+      align-self: center;
+      flex: 1 1 0;
+      width: min(330px, 100%);
+      min-height: 0;
+      margin: 0 0 22px;
+    }
+
+    li :global(.panel img) {
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .late :global(.panel img) {
+      object-position: bottom;
+    }
+  }
+
+  /* Everything here follows the scrolling, forwards and backwards. */
+  @supports (animation-timeline: view()) {
+    :global([data-motion]) .day {
+      & .big i {
+        animation: climb linear both;
+        animation-timeline: --day-section;
+        animation-range: entry calc(8% + var(--i) * 1.6%) entry calc(34% + var(--i) * 1.6%);
+      }
+
+      & li:not(:last-child) {
+        animation: step-back linear both;
+        animation-timeline: --day;
+        animation-range: contain calc(var(--i) * 33.3%) contain calc(var(--i) * 33.3% + 33.3%);
+      }
+
+      & .sun,
+      & .clouds,
+      & .hour,
+      & .minute {
+        animation: sunrise linear both;
+        animation-timeline: --day;
+        animation-range: contain calc(var(--i) * 33.3% - 36%) contain calc(var(--i) * 33.3% - 6%);
+      }
+
+      & .clouds {
+        animation-name: drift;
+        animation-range-end: contain calc(var(--i) * 33.3% + 33.3%);
+      }
+
+      & .hour {
+        animation-name: hour;
+      }
+
+      & .minute {
+        animation-name: minute;
+      }
+    }
+  }
+
+  @keyframes climb {
+    from {
+      transform: translateY(115%) rotate(9deg);
+    }
+  }
+
+  @keyframes step-back {
+    to {
+      scale: 0.93;
+      filter: brightness(0.93);
+    }
+  }
+
+  @keyframes sunrise {
+    from {
+      translate: var(--sun-from, -60px) 260px;
+    }
+  }
+
+  @keyframes drift {
+    from {
+      translate: -9%;
+    }
+
+    to {
+      translate: 9%;
+    }
+  }
+
+  @keyframes hour {
+    from {
+      rotate: var(--hour-from);
+    }
+  }
+
+  @keyframes minute {
+    from {
+      rotate: var(--minute-from);
+    }
+  }
+</style>
