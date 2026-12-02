@@ -1,11 +1,1654 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import Archive from 'lucide-static/icons/archive.svg';
+import ArrowRight from 'lucide-static/icons/arrow-right.svg';
+import Bookmark from 'lucide-static/icons/bookmark.svg';
+import ChevronDown from 'lucide-static/icons/chevron-down.svg';
+import Grip from 'lucide-static/icons/grip-vertical.svg';
+import ImageOff from 'lucide-static/icons/image-off.svg';
+import Lock from 'lucide-static/icons/lock.svg';
+import Mail from 'lucide-static/icons/mail.svg';
+import MailOpen from 'lucide-static/icons/mail-open.svg';
+import Moon from 'lucide-static/icons/moon.svg';
+import Paperclip from 'lucide-static/icons/paperclip.svg';
+import Pause from 'lucide-static/icons/pause.svg';
+import Play from 'lucide-static/icons/play.svg';
+import Shield from 'lucide-static/icons/shield-alert.svg';
+import Sliders from 'lucide-static/icons/sliders-horizontal.svg';
+import Star from 'lucide-static/icons/star.svg';
+import Sun from 'lucide-static/icons/sun.svg';
+import Trash from 'lucide-static/icons/trash-2.svg';
+import Undo from 'lucide-static/icons/undo-2.svg';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import logo from '../assets/logo.png';
+import miftah from '../assets/miftah.png';
+import inboxDark from '../assets/panel/inbox-dark.webp';
+import inbox from '../assets/panel/inbox.webp';
+import picturesShown from '../assets/panel/pictures-shown.webp';
+import pictures from '../assets/panel/pictures.webp';
+import reading from '../assets/panel/reading.webp';
+import fromAda from '../assets/panel/search-from.webp';
+import larger from '../assets/panel/search-larger.webp';
+import older from '../assets/panel/search-older.webp';
+import unread from '../assets/panel/search-unread.webp';
+import search from '../assets/panel/search.webp';
+import settings from '../assets/panel/settings.webp';
+import tidyClip from '../assets/panel/tidy.mp4';
+import tidy from '../assets/panel/tidy.webp';
+import Actions from '../components/Actions.astro';
+import BrowserDemo from '../components/BrowserDemo.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
+import Panel from '../components/Panel.astro';
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+const abilities = [
+  [MailOpen, 'Mark as read'],
+  [Archive, 'Archive'],
+  [Star, 'Star'],
+  [Trash, 'Move to trash'],
+  [Undo, 'Undo'],
+  [Paperclip, 'Find attachments'],
+  [Sliders, 'Filter by sender, date or size'],
+  [Bookmark, 'Save a search as a tab'],
+  [Grip, 'Reorder your tabs'],
+  [Shield, 'Report spam'],
+  [ImageOff, 'Keep pictures hidden'],
+] as const;
+
+/** Real results from a made-up mailbox. */
+const searches = [
+  ['has:attachment', search, 'Email with attachments'],
+  ['from:ada', fromAda, 'Two emails from Ada Okafor'],
+  ['is:unread', unread, 'All unread email'],
+  ['larger:5M', larger, 'Three emails with big attachments'],
+  ['older_than:1y', older, 'A signed lease from more than a year ago'],
+] as const;
+
+const title = 'Your Gmail, beside the page you’re on'.split(' ');
+const statement = [
+  ...'Check what came in, deal with it and carry on,'.split(' '),
+  ...'without losing your place in what you were doing.'.split(' '),
+];
+/** From here on the words stay grey. */
+const aside = statement.indexOf('without');
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Quick Mail: your Gmail, beside the page you’re on"
+  description="A Chrome extension that shows your Gmail beside the page you’re on. Read, search and tidy your email without switching tabs."
+>
+  <section class="hero">
+    <p class="news glass">
+      <Image src={logo} alt="" width={20} densities={[1, 2, 3]} loading="eager" />
+      {site.storeUrl ? 'For Gmail in Google Chrome' : 'Coming to the Chrome Web Store'}
+      <a href={site.repo}>
+        {site.storeUrl ? 'See the code' : <>Follow <span>along</span></>}
+        <ArrowRight />
+      </a>
+    </p>
+    <h1 class="words">
+      {title.map((word, i) => <><span style={`--i: ${i}`}>{word}</span>{' '}</>)}
+    </h1>
+    <p class="lead">
+      Quick Mail is a Chrome extension for reading, searching and tidying your
+      email without switching tabs.
+    </p>
+    <Actions />
+
+    <div class="stage" data-lean>
+      <div class="arc"></div>
+      <Panel
+        class="side left"
+        image={reading}
+        width={300}
+        alt="A newsletter about planting tulips, open in Quick Mail"
+        eager
+      />
+      <Panel
+        class="side right"
+        image={search}
+        width={300}
+        alt="A search for email with attachments"
+        eager
+      />
+      <Panel
+        class="middle"
+        image={inbox}
+        width={390}
+        alt="The inbox in Quick Mail, with unread email at the top"
+        eager
+      />
+    </div>
+  </section>
+
+  <section class="abilities" aria-labelledby="abilities">
+    <h2 id="abilities">Without leaving the page</h2>
+    <div class="window">
+      <ul>
+        {
+          abilities.map(([Icon, label]) => (
+            <li>
+              <Icon />
+              {label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <p class="statement">
+    {
+      statement.map((word, i) => (
+        <>
+          <span class:list={{ aside: i >= aside }} style={`--i: ${i}`}>
+            {word}
+          </span>{' '}
+        </>
+      ))
+    }
+  </p>
+
+  <div class="features" id="features">
+    <section class="card wide sky beside">
+      <div class="text">
+        <h2>It stays open while you work</h2>
+        <p>
+          Click the icon and your email fills the right side of the window. Move
+          to another tab and it comes along. Prefer something smaller? Switch to
+          a popup.
+        </p>
+      </div>
+      <BrowserDemo />
+    </section>
+
+    <section class="card dawn reading" data-scene>
+      <div class="text">
+        <h2>Open it and read it</h2>
+        <p>
+          Newsletters keep their design and shrink to fit. Pictures from the web
+          wait until you ask for them.
+        </p>
+      </div>
+      <Panel
+        image={pictures}
+        width={350}
+        alt="A newsletter with its pictures hidden and a button to show them"
+      >
+        <Image
+          class="layer shown"
+          src={picturesShown}
+          alt=""
+          widths={[350, 700]}
+          sizes="350px"
+          quality={86}
+        />
+        <i class="tap"></i>
+      </Panel>
+    </section>
+
+    <section class="card noon search" data-scene data-searches>
+      <div class="text">
+        <h2>Find any email</h2>
+        <p>
+          Search the way you do in Gmail, or pick filters and save them as a
+          tab.
+        </p>
+        <div class="operators" role="group" aria-label="Try a search">
+          {
+            searches.map(([query], i) => (
+              <button class="glass" type="button" aria-pressed={String(i === 0)}>
+                {query}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <Panel image={search} width={340} alt="">
+        {
+          searches.map(([, image, alt], i) => (
+            <Image
+              class="layer result"
+              data-result
+              data-shown={i === 0 ? '' : undefined}
+              src={image}
+              alt={alt}
+              widths={[340, 680]}
+              sizes="340px"
+              quality={86}
+            />
+          ))
+        }
+      </Panel>
+    </section>
+
+    <section class="card meadow tidy" data-scene data-clip>
+      <Panel
+        image={tidy}
+        width={340}
+        alt="Three emails picked, with buttons to mark them as read, star, archive, report or delete them"
+      >
+        <video
+          class="layer"
+          src={tidyClip}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"></video>
+      </Panel>
+      <div class="text">
+        <h2>Clear out many at once</h2>
+        <p>
+          Pick a few, or all of them, and do it in one go. If you change your
+          mind, undo is one click away.
+        </p>
+        <button class="clip-button glass" type="button" aria-label="Play the clip">
+          <Pause class="when-playing" />
+          <Play class="when-paused" />
+        </button>
+      </div>
+    </section>
+
+    <section class="card dusk arrives" data-scene>
+      <div class="text">
+        <h2>Know when something arrives</h2>
+        <p>
+          The icon shows how many are unread. Get notified about all new email,
+          only Primary, or nothing.
+        </p>
+      </div>
+      <div
+        class="arrival"
+        role="img"
+        aria-label="The Quick Mail icon with a red 8, and a notification of a new email with the buttons Mark as read and Archive"
+      >
+        <div class="tile glass">
+          <Image src={logo} alt="" width={92} densities={[1, 2]} />
+          <b><span><i>7</i><i>8</i></span></b>
+        </div>
+        <div class="notification glass">
+          <Image src={logo} alt="" width={34} densities={[1, 2]} />
+          <p>
+            <strong>Ada Okafor</strong>
+            Launch checklist: two things left
+          </p>
+          <div><span>Mark as read</span><span>Archive</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card wide shade yours" data-scene data-themes="dark">
+      <div class="text">
+        <h2>Light, dark, yours</h2>
+        <p>
+          Choose the theme, put your tabs in the order you like and decide what
+          the list shows. Or turn the glass off, if you like it plain.
+        </p>
+        <div class="switch glass" role="group" aria-label="Theme in the picture">
+          <button type="button" value="light" aria-pressed="false">
+            <Sun /> Light
+          </button>
+          <button type="button" value="dark" aria-pressed="true">
+            <Moon /> Dark
+          </button>
+        </div>
+      </div>
+      <div class="themes">
+        <Panel
+          class="back"
+          image={settings}
+          width={320}
+          alt="The settings, with a list of tabs to reorder"
+        />
+        <Panel
+          class="front"
+          image={inbox}
+          width={350}
+          alt="The inbox in the light and the dark theme"
+        >
+          <Image
+            class="layer night"
+            src={inboxDark}
+            alt=""
+            widths={[350, 700]}
+            sizes="350px"
+            quality={86}
+          />
+        </Panel>
+      </div>
+    </section>
+  </div>
+
+  <section class="private" aria-labelledby="private">
+    <div class="route" aria-hidden="true" data-scene>
+      <span>Gmail</span>
+      <i></i>
+      <b><Lock /></b>
+      <i></i>
+      <span>Your browser</span>
+      <em><Mail /></em>
+    </div>
+    <h2 id="private">Your email never passes through us</h2>
+    <p class="lead">
+      It goes straight from Google to your browser. There is no server in
+      between, no tracking and no ads. The
+      <a href="/privacy/">privacy policy</a>
+      says exactly what is used and what stays on your computer.
+    </p>
+
+    <div class="questions">
+      <details name="questions" open>
+        <summary>Why does it ask for access to my Gmail?<ChevronDown /></summary>
+        <p>
+          To show and search your email, and to change it when you ask: mark as
+          read, star, archive, report as spam or move to the trash. Opening an
+          email also marks it as read. This is the smallest permission from
+          Google that allows all of that.
+        </p>
+      </details>
+      <details name="questions">
+        <summary>
+          Google’s screen mentions sending email. Does it?<ChevronDown />
+        </summary>
+        <p>
+          No. Sending comes with the same permission, but Quick Mail never sends
+          anything and never deletes email permanently. Writing and replying
+          open Gmail.
+        </p>
+      </details>
+      <details name="questions">
+        <summary>Why does it ask for my Google profile?<ChevronDown /></summary>
+        <p>
+          To show your own photo at the top, so you can see which account you
+          are in.
+        </p>
+      </details>
+      <details name="questions">
+        <summary>Can senders see that I opened their email?<ChevronDown /></summary>
+        <p>
+          Many senders use pictures for that. Quick Mail keeps pictures from the
+          web hidden until you click “Show pictures”.
+        </p>
+      </details>
+      <details name="questions">
+        <summary>Which browsers does it work in?<ChevronDown /></summary>
+        <p>
+          Google Chrome on a computer, version 125 or newer. It uses the Google
+          account of your Chrome profile.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <section class="end" data-scene>
+    <div class="tile glass">
+      <Image src={logo} alt="" width={120} densities={[1, 2]} />
+    </div>
+    <h2>Keep your email beside you</h2>
+    <Actions isLast />
+    <div class="maker glass">
+      <Image src={miftah} alt="" width={52} densities={[1, 2]} />
+      <p>
+        Made by <strong>{site.author.name}</strong>
+        <span>Full-stack software engineer</span>
+      </p>
+      <a href={site.author.url}>Website</a>
+      <a href={site.author.github} aria-label={`${site.author.name} on GitHub`}>
+        <GitHubIcon />
+      </a>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  section {
+    position: relative;
+  }
+
+  .lead {
+    max-width: 34em;
+    margin-inline: auto;
+    color: var(--muted);
+    font-size: clamp(17px, 1.4vw, 19px);
+    letter-spacing: -0.012em;
+  }
+
+  /* Hero */
+
+  .hero {
+    --side: clamp(16px, 4vw, 48px);
+
+    padding: clamp(52px, 6.4vw, 92px) var(--side) 0;
+    text-align: center;
+
+    /* A faint grid behind the words. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -60px 0 auto;
+      z-index: -1;
+      height: 620px;
+      background: radial-gradient(circle, rgb(60 100 160 / 0.22) 1px, transparent 1.4px) 50% 0 / 14px 14px;
+      mask: radial-gradient(46% 50% at 50% 52%, #000, transparent);
+    }
+
+    & h1 {
+      max-width: 13em;
+      margin: 26px auto 22px;
+      font-size: clamp(42px, 5.7vw, 78px);
+    }
+
+    & .lead {
+      margin-bottom: 32px;
+    }
+  }
+
+  .news {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 5px 5px 16px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px 6px 14px;
+      border-radius: 99px;
+      background: linear-gradient(#3b86e6, #1866cf);
+      box-shadow: inset 0 1px rgb(255 255 255 / 0.35);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        background: linear-gradient(#2c76d6, #0f56b8);
+      }
+    }
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    @media (max-width: 480px) {
+      padding-left: 18px;
+      font-size: 13.5px;
+      white-space: nowrap;
+
+      & > :global(img),
+      & span {
+        display: none;
+      }
+    }
+  }
+
+  :global([data-motion]) .hero {
+    & .news,
+    & .lead,
+    & :global(.actions) {
+      animation: appear 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    & .news {
+      animation-delay: 0s;
+    }
+
+    & :global(.actions) {
+      animation-delay: 0.5s;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+
+  .stage {
+    --middle: clamp(230px, 29vw, 390px);
+
+    position: relative;
+    height: calc(var(--middle) * 1.5);
+    transition:
+      --lean-x 0.5s ease-out,
+      --lean-y 0.5s ease-out;
+    margin: clamp(40px, 4.4vw, 64px) calc(-1 * var(--side)) 0;
+    overflow: clip;
+    overflow-clip-margin: 0;
+    perspective: 1500px;
+    mask: linear-gradient(#000 82%, transparent);
+  }
+
+  .arc {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(calc(var(--middle) * 2.55), 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(#c3dcfd, #e3effe 26%, #fff 56%);
+    translate: -50%;
+  }
+
+  .stage :global(.panel) {
+    position: absolute;
+    left: 50%;
+  }
+
+  .stage :global(.middle) {
+    --corner: calc(var(--middle) * 0.115);
+
+    top: calc(var(--middle) * 0.2);
+    width: var(--middle);
+    margin-left: calc(var(--middle) / -2);
+    transform: rotateY(calc(var(--lean-x) * 5deg))
+      rotateX(calc(var(--lean-y) * -2.5deg));
+    animation: rise 1s 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+
+  .stage :global(.side) {
+    --corner: calc(var(--middle) * 0.1);
+    --edge: 1;
+
+    top: calc(var(--middle) * 0.4);
+    width: calc(var(--middle) * 0.78);
+    margin-left: calc(var(--middle) * -0.39);
+
+    /* The thickness of the glass, seen from the side. */
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 0.9),
+      calc(var(--edge) * 1px) 0 #fff,
+      calc(var(--edge) * 4px) 0 #d5e5f8,
+      calc(var(--edge) * 7px) 0 #b3cceb,
+      calc(var(--edge) * 10px) 0 #c8dcf4,
+      calc(var(--edge) * 13px) 0 #eef5fe,
+      calc(var(--edge) * 16px) 0 #a9c4e6,
+      calc(var(--edge) * 17px) 0 #86a8d2,
+      0 60px 80px -30px rgb(28 72 145 / 0.4);
+  }
+
+  .stage :global(.left) {
+    transform: translateX(calc(var(--middle) * -0.84 + var(--lean-x) * 12px))
+      rotateY(calc(-26deg + var(--lean-x) * 5deg));
+    animation: rise-left 1.1s 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+
+  .stage :global(.right) {
+    --edge: -1;
+
+    transform: translateX(calc(var(--middle) * 0.84 + var(--lean-x) * 12px))
+      rotateY(calc(26deg + var(--lean-x) * 5deg));
+    animation: rise-right 1.1s 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(160px) rotateX(-16deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise-left {
+    from {
+      transform: translateX(calc(var(--middle) * -0.3)) translateY(160px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise-right {
+    from {
+      transform: translateX(calc(var(--middle) * 0.3)) translateY(160px);
+      opacity: 0;
+    }
+  }
+
+  /* As you scroll on, the panels spread out over a growing arc. */
+  @supports (animation-timeline: scroll()) {
+    :global([data-motion]) .stage {
+      & .arc {
+        animation: grow linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 900px;
+      }
+
+      & :global(.left),
+      & :global(.right) {
+        --away: calc(var(--edge) * -1);
+
+        animation-name: rise-left, spread;
+        animation-duration: 1.1s, auto;
+        animation-delay: 0.6s, 0s;
+        animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1), linear;
+        animation-fill-mode: backwards, both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0 900px;
+      }
+
+      & :global(.right) {
+        animation-name: rise-right, spread;
+      }
+    }
+  }
+
+  @keyframes grow {
+    to {
+      scale: 1.16;
+    }
+  }
+
+  @keyframes spread {
+    to {
+      translate: calc(var(--away) * var(--middle) * 0.2) -34px;
+    }
+  }
+
+  /* What you can do */
+
+  .abilities {
+    padding-top: clamp(48px, 6vw, 88px);
+    text-align: center;
+
+    & h2 {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    & ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px 10px 14px;
+      border-radius: 99px;
+      background: #fff;
+      box-shadow:
+        0 0 0 1px rgb(38 84 150 / 0.08),
+        0 3px 8px -3px rgb(38 84 150 / 0.2);
+      font-size: 15px;
+      font-weight: 550;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    & svg {
+      width: 17px;
+      height: 17px;
+      color: var(--blue);
+    }
+  }
+
+  .window {
+    width: min(960px, 100%);
+    margin: 20px auto 0;
+    padding: 12px;
+  }
+
+  /* One row that slides past as you scroll, where the browser can do that. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .window {
+        overflow: clip;
+        background: linear-gradient(#f2f6fb, #f7fafd);
+        mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+      }
+
+      .abilities ul {
+        flex-wrap: nowrap;
+        justify-content: start;
+        width: max-content;
+        animation: slide linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes slide {
+    from {
+      transform: translateX(80px);
+    }
+
+    to {
+      transform: translateX(calc(min(960px, 100vw) - 100% - 100px));
+    }
+  }
+
+  .statement {
+    position: relative;
+    max-width: 18em;
+    margin: clamp(72px, 10vw, 148px) auto clamp(64px, 8vw, 116px);
+    padding: 0 16px;
+    font-size: clamp(30px, 4vw, 54px);
+    font-weight: 500;
+    letter-spacing: -0.042em;
+    line-height: 1.17;
+    text-align: center;
+    text-wrap: balance;
+    view-timeline: --statement;
+
+    & .aside {
+      --to: var(--faint);
+
+      color: var(--faint);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 30% -8% -30%;
+      z-index: -1;
+      background: radial-gradient(closest-side, rgb(170 208 252 / 0.55), transparent);
+    }
+  }
+
+  /* The words fill with ink as you read on. */
+  @supports (animation-timeline: view()) {
+    :global([data-motion]) .statement span {
+      animation: ink linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(22% + var(--i) * 1.5%) cover
+        calc(30% + var(--i) * 1.5%);
+    }
+  }
+
+  @keyframes ink {
+    from {
+      color: #d3dce8;
+    }
+
+    to {
+      color: var(--to, var(--ink));
+    }
+  }
+
+  /* Features */
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(10px, 1.3vw, 18px);
+    max-width: calc(var(--width) + 40px);
+    margin-inline: auto;
+    padding: 0 clamp(10px, 1.8vw, 24px);
+  }
+
+  .card {
+    --pad: clamp(24px, 3.2vw, 44px);
+
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    gap: 32px;
+    overflow: clip;
+    border-radius: var(--radius);
+
+    & h2 {
+      font-size: clamp(28px, 2.9vw, 40px);
+    }
+
+    & .text > p {
+      max-width: 26em;
+      margin-top: 14px;
+      color: #46515f;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .text {
+    padding: var(--pad) var(--pad) 0;
+  }
+
+  .sky {
+    background:
+      radial-gradient(50% 30% at 8% 46%, rgb(255 255 255 / 0.75), transparent),
+      radial-gradient(40% 26% at 96% 30%, rgb(255 255 255 / 0.7), transparent),
+      radial-gradient(70% 80% at 100% 0%, #90def3, transparent),
+      linear-gradient(170deg, #a6ccfa, #cfe6fb 70%);
+  }
+
+  .dawn {
+    background:
+      radial-gradient(80% 60% at 100% 100%, #ffe3b8, transparent),
+      linear-gradient(170deg, #dfeafe, #fbe3df);
+  }
+
+  .noon {
+    background:
+      radial-gradient(70% 70% at 100% 100%, #a9d8f8, transparent),
+      linear-gradient(160deg, #e8f2fe, #cde2fd);
+  }
+
+  .meadow {
+    background:
+      radial-gradient(70% 70% at 0% 100%, #bfe8cb, transparent),
+      linear-gradient(200deg, #e3f1fd, #dbf1e4);
+  }
+
+  .dusk {
+    background:
+      radial-gradient(90% 60% at 50% 100%, #ffd9cf, transparent),
+      linear-gradient(180deg, #cfe0fd, #e9ddf6);
+  }
+
+  .shade {
+    background:
+      radial-gradient(50% 80% at 100% 100%, #7ea7e6, transparent),
+      radial-gradient(40% 60% at 60% 0%, #d6ecfd, transparent),
+      linear-gradient(120deg, #eaf2fd, #b4cff5);
+  }
+
+  .beside {
+    gap: clamp(32px, 4vw, 56px);
+    padding: 0 clamp(16px, 6vw, 92px);
+
+    & .text {
+      padding: clamp(40px, 5.4vw, 76px) 0 0;
+      text-align: center;
+    }
+
+    & h2 {
+      font-size: clamp(32px, 4.2vw, 58px);
+    }
+
+    & .text > p {
+      max-width: 34em;
+      margin-inline: auto;
+      text-wrap: balance;
+    }
+  }
+
+  .reading,
+  .search,
+  .tidy,
+  .arrives {
+    height: 590px;
+  }
+
+  .card > :global(.panel) {
+    flex-shrink: 0;
+    width: min(350px, 100% - 32px);
+    margin-inline: auto;
+  }
+
+  /* Pictures glide into their card while it comes up. */
+  @supports (animation-timeline: view()) {
+    :global([data-motion]) .card > :global(.panel),
+    :global([data-motion]) .beside > :global(.browser),
+    :global([data-motion]) .themes > :global(.back),
+    :global([data-motion]) .themes > :global(.front) {
+      animation: glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    :global([data-motion]) .themes > :global(.front) {
+      --from: 190px;
+    }
+  }
+
+  @keyframes glide {
+    from {
+      translate: 0 var(--from, 110px);
+    }
+  }
+
+  /* "Show pictures" gets clicked. */
+  .reading {
+    & .tap {
+      position: absolute;
+      top: 24.4%;
+      left: 82%;
+      width: 44px;
+      height: 44px;
+      margin: -22px;
+      border-radius: 50%;
+      background: rgb(11 87 208 / 0.4);
+      opacity: 0;
+    }
+
+    & :global(.shown) {
+      opacity: 0;
+    }
+  }
+
+  :global([data-motion]) .reading {
+    & .tap {
+      animation: tap 0.6s 1.5s ease-out both paused;
+    }
+
+    & :global(.shown) {
+      animation: show 0.45s 1.75s ease-out both paused;
+    }
+  }
+
+  @keyframes tap {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
+
+    30% {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .result {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s,
+      visibility 0.35s;
+
+    &[data-shown] {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .tidy {
+    & video {
+      border-radius: calc(var(--corner) - var(--rim));
+      object-fit: cover;
+      object-position: top;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    &[data-ready] video {
+      opacity: 1;
+    }
+  }
+
+  .clip-button {
+    display: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+
+    & :global(svg) {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+  }
+
+  :global([data-motion]) .clip-button {
+    display: grid;
+  }
+
+  .tidy:not([data-paused]) :global(.when-paused),
+  .tidy[data-paused] :global(.when-playing) {
+    display: none;
+  }
+
+  .operators {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 320px;
+    margin-top: 26px;
+
+    & button {
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 99px;
+      color: inherit;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        background 0.3s,
+        color 0.3s;
+
+      &:hover {
+        background: rgb(255 255 255 / 0.9);
+      }
+
+      &[aria-pressed='true'] {
+        background: linear-gradient(#3b86e6, #1866cf);
+        color: #fff;
+
+        &::after {
+          opacity: 0.5;
+        }
+      }
+    }
+  }
+
+  .arrival {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px 36px;
+  }
+
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 148px;
+    height: 122px;
+    border-radius: 36px;
+
+    & b {
+      position: absolute;
+      z-index: 1;
+      right: -12px;
+      bottom: -10px;
+      min-width: 42px;
+      padding: 0 10px;
+      border-radius: 13px;
+      background: #d93025;
+      box-shadow: 0 6px 14px -4px rgb(150 30 20 / 0.5);
+      color: #fff;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 40px;
+      text-align: center;
+
+      & span {
+        display: block;
+        height: 40px;
+        overflow: clip;
+      }
+
+      & i {
+        display: block;
+        font-style: normal;
+        translate: 0 -100%;
+      }
+    }
+  }
+
+  /* An email arrives: the note drops in and the number turns. */
+  :global([data-motion]) .arrives {
+    & .notification {
+      animation: drop 0.9s 0.9s cubic-bezier(0.25, 1.35, 0.4, 1) both paused;
+    }
+
+    & .tile {
+      animation: nudge 0.7s 1.2s both paused;
+    }
+
+    & .tile i {
+      animation: turn 0.5s 1.25s cubic-bezier(0.3, 1.3, 0.5, 1) both paused;
+    }
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      scale: 0.86;
+      translate: 0 -90px;
+    }
+  }
+
+  @keyframes nudge {
+    30% {
+      rotate: -5deg;
+      scale: 1.07;
+    }
+
+    62% {
+      rotate: 4deg;
+    }
+  }
+
+  @keyframes turn {
+    from {
+      translate: 0 0;
+    }
+
+    to {
+      translate: 0 -100%;
+    }
+  }
+
+  .notification {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+    width: min(360px, 100%);
+    padding: 16px;
+    border-radius: 26px;
+
+    & p {
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    & strong {
+      display: block;
+      font-weight: 650;
+    }
+
+    & div {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    & span {
+      padding: 8px;
+      border-radius: 99px;
+      background: rgb(255 255 255 / 0.72);
+      font-size: 14px;
+      font-weight: 550;
+      text-align: center;
+    }
+  }
+
+  .themes {
+    position: relative;
+    height: 470px;
+
+    & :global(.panel) {
+      position: absolute;
+      width: min(350px, 78%);
+    }
+
+    & :global(.back) {
+      top: 44px;
+      left: 4%;
+    }
+
+    & :global(.front) {
+      top: 0;
+      right: 4%;
+
+      /* A dark frame that fades in over the light one. */
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(145deg, #a9bad2, #33445d 34%, #1d2a3d 66%, #8da2c0);
+        box-shadow:
+          inset 0 0 0 1.5px rgb(255 255 255 / 0.35),
+          0 0 0 1px rgb(16 30 56 / 0.5),
+          0 50px 90px -24px rgb(12 34 80 / 0.65);
+        transition: opacity 0.7s;
+      }
+
+      & > :global(img:first-child) {
+        position: relative;
+      }
+    }
+
+    /* Night spreads from the theme button. */
+    & :global(.night) {
+      clip-path: circle(140% at 81.8% 4.2%);
+      transition: clip-path 1s cubic-bezier(0.5, 0, 0.2, 1);
+    }
+  }
+
+  [data-themes='light'] .themes {
+    & :global(.front)::before {
+      opacity: 0;
+    }
+
+    & :global(.night) {
+      clip-path: circle(0% at 81.8% 4.2%);
+    }
+  }
+
+  .switch {
+    display: inline-flex;
+    margin-top: 26px;
+    padding: 5px;
+    border-radius: 99px;
+
+    & button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px 10px 15px;
+      border: 0;
+      border-radius: 99px;
+      background: none;
+      color: #39414c;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 550;
+      cursor: pointer;
+      transition:
+        background 0.3s,
+        color 0.3s;
+
+      &[aria-pressed='true'] {
+        background: #fff;
+        box-shadow: 0 2px 8px -2px rgb(38 84 150 / 0.35);
+        color: var(--ink);
+      }
+    }
+
+    & svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .reading,
+    .arrives {
+      grid-column: span 5;
+    }
+
+    .search,
+    .tidy {
+      flex-direction: row;
+      align-items: flex-start;
+      grid-column: span 7;
+      gap: 0;
+
+      & .text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      & > :global(.panel) {
+        width: min(340px, 48%);
+        margin: var(--pad) var(--pad) 0 0;
+      }
+    }
+
+    /* Shows the bar with buttons, which is at the bottom. */
+    .tidy {
+      align-items: flex-end;
+
+      & > :global(.panel) {
+        margin: 0 0 var(--pad) var(--pad);
+      }
+
+      & .text {
+        padding-bottom: var(--pad);
+      }
+    }
+
+    .yours {
+      flex-direction: row;
+      align-items: center;
+
+      & .text {
+        flex: 1;
+        padding: 0 0 0 clamp(32px, 5.4vw, 80px);
+      }
+
+      & h2 {
+        font-size: clamp(32px, 4.2vw, 58px);
+      }
+
+      & .themes {
+        flex: 1.25;
+        height: 600px;
+      }
+
+      & :global(.back) {
+        top: 110px;
+        left: 0;
+      }
+
+      & :global(.front) {
+        top: 56px;
+        right: 9%;
+      }
+    }
+  }
+
+  @media (max-width: 899px) {
+    .tidy {
+      & .text {
+        order: -1;
+      }
+
+      /* Nothing cut off here, because the buttons are at the bottom. */
+      height: auto;
+      padding-bottom: 24px;
+    }
+
+    .search {
+      height: 640px;
+    }
+
+    .operators {
+      max-width: none;
+    }
+  }
+
+  /* Privacy */
+
+  .private {
+    padding: clamp(84px, 11vw, 160px) clamp(16px, 4vw, 48px) 0;
+    text-align: center;
+
+    & h2 {
+      max-width: 13em;
+      margin: 34px auto 20px;
+      font-size: clamp(34px, 4.6vw, 62px);
+    }
+
+    & .lead a {
+      color: var(--blue);
+      font-weight: 500;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .route {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-inline: auto;
+
+    & span {
+      padding: 12px 20px;
+      border-radius: 99px;
+      background: linear-gradient(#fff, #e3effe);
+      box-shadow:
+        inset 0 1px #fff,
+        0 0 0 1px rgb(60 120 200 / 0.14),
+        0 10px 22px -10px rgb(60 130 220 / 0.45);
+      font-size: 15px;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    & i {
+      width: clamp(16px, 6vw, 84px);
+      border-top: 2px dotted #8cb6ee;
+    }
+
+    & b {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      margin: 0 6px;
+      border-radius: 99px;
+      background: linear-gradient(#3b86e6, #1866cf);
+      box-shadow: inset 0 1px rgb(255 255 255 / 0.35);
+      color: #fff;
+    }
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* An email on its way, from behind one label to behind the other. */
+    & em {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin: -17px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow:
+        0 0 0 1px rgb(38 84 150 / 0.14),
+        0 8px 16px -6px rgb(38 84 150 / 0.5);
+      color: var(--blue);
+      opacity: 0;
+    }
+  }
+
+  :global([data-motion]) .route {
+    & em {
+      animation: travel 2.4s 0.4s cubic-bezier(0.45, 0.1, 0.55, 0.9) 3 both paused;
+    }
+
+    & b {
+      animation: let-through 2.4s 0.4s 3 both paused;
+    }
+  }
+
+  @keyframes travel {
+    0% {
+      left: 10%;
+      opacity: 1;
+    }
+
+    100% {
+      left: 84%;
+      opacity: 1;
+    }
+  }
+
+  @keyframes let-through {
+    0%,
+    34%,
+    70%,
+    100% {
+      scale: 1;
+    }
+
+    50% {
+      scale: 1.16;
+    }
+  }
+
+  .questions {
+    display: grid;
+    gap: 8px;
+    max-width: 760px;
+    margin: clamp(36px, 4.4vw, 60px) auto 0;
+    text-align: left;
+  }
+
+  details {
+    border-radius: 24px;
+    background: linear-gradient(#f5f9fe, #eef4fc);
+    box-shadow:
+      inset 0 1px #fff,
+      0 0 0 1px rgb(38 84 150 / 0.07);
+
+    & p {
+      max-width: 62ch;
+      padding: 0 24px 22px;
+      color: var(--muted);
+    }
+
+    &[open] svg {
+      rotate: 180deg;
+    }
+
+    /* Opens smoothly where the browser can do that. */
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.35s cubic-bezier(0.3, 0.8, 0.3, 1),
+        content-visibility 0.35s allow-discrete;
+    }
+
+    &[open]::details-content {
+      height: auto;
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px 18px 24px;
+    border-radius: 24px;
+    font-size: 18px;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    text-wrap: balance;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    & svg {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      color: var(--blue);
+      transition: rotate 0.25s;
+    }
+  }
+
+  /* The last word */
+
+  .end {
+    display: grid;
+    justify-items: center;
+    gap: 30px;
+    margin-top: clamp(84px, 11vw, 160px);
+    padding: clamp(64px, 8vw, 124px) 16px clamp(68px, 8.4vw, 132px);
+    background:
+      radial-gradient(40% 46% at 6% 88%, rgb(255 255 255 / 0.9), transparent),
+      radial-gradient(44% 40% at 92% 74%, rgb(255 255 255 / 0.85), transparent),
+      radial-gradient(60% 90% at 100% 0%, #90def3, transparent),
+      linear-gradient(170deg, #a6ccfa, #d5e9fc);
+    text-align: center;
+
+    & h2 {
+      font-size: clamp(36px, 5vw, 68px);
+    }
+
+    & .tile {
+      width: 190px;
+      height: 152px;
+      border-radius: 46px;
+    }
+  }
+
+  :global([data-motion]) .end .tile {
+    animation: land 1.1s cubic-bezier(0.25, 1.3, 0.4, 1) both paused;
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0;
+      rotate: -14deg;
+      scale: 0.6;
+      translate: 0 70px;
+    }
+  }
+
+  .maker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
+    padding: 8px 12px 8px 8px;
+    border-radius: 99px;
+    text-align: left;
+
+    & > :global(img) {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+    }
+
+    & p {
+      padding: 0 14px 0 6px;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    & strong {
+      font-weight: 620;
+    }
+
+    & span {
+      display: block;
+      color: #46515f;
+      font-size: 14px;
+    }
+
+    & a {
+      display: grid;
+      place-items: center;
+      min-width: 42px;
+      height: 42px;
+      border-radius: 99px;
+      background: rgb(255 255 255 / 0.75);
+      font-size: 14.5px;
+      font-weight: 550;
+      text-decoration: none;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #fff;
+      }
+
+      &:not([aria-label]) {
+        padding: 0 16px;
+      }
+
+      & :global(svg) {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .maker span,
+    .maker a:not([aria-label]) {
+      display: none;
+    }
+  }
+</style>
