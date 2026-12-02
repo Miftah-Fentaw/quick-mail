@@ -15,11 +15,17 @@ function fit(frame: HTMLIFrameElement): void {
   frame.style.height = `${Math.ceil(height)}px`;
 }
 
+interface EmailFrameProps {
+  html: string;
+  /** White in both themes. Set out here, so the email can still change it. */
+  isPaper: boolean;
+}
+
 /**
  * Keeps the email's styles away from the app, and everything in it from running.
  * The HTML has to come from lib/email-html.ts.
  */
-export function EmailFrame({ html }: { html: string }) {
+export function EmailFrame({ html, isPaper }: EmailFrameProps) {
   const ref = useRef<HTMLIFrameElement>(null);
 
   useLayoutEffect(() => {
@@ -53,7 +59,7 @@ export function EmailFrame({ html }: { html: string }) {
       title="Email"
       // No "allow-scripts". Same origin is what lets us measure and fill it.
       sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-      className="block h-0 w-full"
+      className={`block h-0 w-full ${isPaper ? 'bg-white scheme-light' : ''}`}
     />
   );
 }
