@@ -1,0 +1,569 @@
+---
+import { Image } from 'astro:assets';
+import Puzzle from 'lucide-static/icons/puzzle.svg';
+
+import logo from '../assets/logo.png';
+import booking from '../assets/panel/booking.webp';
+
+const days = [
+  ['Fri', 'Land at 10:20, tram 28 to the flat'],
+  ['Sat', 'Tile museum, then Alfama on foot'],
+  ['Sun', 'Train to Sintra'],
+  ['Mon', 'Belém, and custard tarts'],
+];
+---
+
+<div
+  class="browser"
+  data-scene
+  role="img"
+  aria-label="A browser window with a travel plan on the left. Quick Mail is open on the right and shows the flight booking with its reference."
+>
+  <div class="bar">
+    <i></i><i></i><i></i>
+    <span class="address">tripnotes.example/lisbon</span>
+    <Puzzle />
+    <span class="icon">
+      <Image src={logo} alt="" width={44} />
+      <b>7</b>
+    </span>
+  </div>
+  <div class="body">
+    <div class="page">
+      <div class="tiles"></div>
+      <p class="title">Four days in Lisbon</p>
+      <p class="dates">18 to 22 December</p>
+      <div class="field">
+        <span>Flight reference</span>
+        <span class="value"><b>HX4T9Q</b><i></i></span>
+      </div>
+      <dl>
+        {
+          days.map(([day, plan]) => (
+            <div>
+              <dt>{day}</dt>
+              <dd>{plan}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="docked">
+      <Image
+        src={booking}
+        alt=""
+        widths={[440, 880]}
+        sizes="420px"
+        quality={86}
+      />
+      <span class="picked"></span>
+    </div>
+  </div>
+  <div class="pointer">
+    <i></i>
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M4 2.5v17l4.6-4.3 2.9 6.6 3-1.3-2.9-6.5h6.3z"
+        fill="#14161a"
+        stroke="#fff"
+        stroke-width="1.6"
+        stroke-linejoin="round"></path>
+    </svg>
+  </div>
+</div>
+
+<style>
+  /* Everything inside is sized by the window, so it shrinks like a picture. */
+  .browser {
+    container-type: inline-size;
+    position: relative;
+    overflow: clip;
+    border-radius: clamp(16px, 2vw, 24px) clamp(16px, 2vw, 24px) 0 0;
+    background: rgb(236 244 253 / 0.7);
+    box-shadow:
+      inset 0 1.5px rgb(255 255 255 / 0.95),
+      0 0 0 1px rgb(38 84 150 / 0.16),
+      0 50px 100px -30px rgb(20 66 140 / 0.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.85cqw;
+    height: 5.4cqw;
+    padding: 0 2cqw;
+    color: #4a5868;
+
+    & > i {
+      width: 1.15cqw;
+      height: 1.15cqw;
+      border-radius: 9px;
+      background: #ff5f57;
+
+      &:nth-child(2) {
+        background: #febc2e;
+      }
+
+      &:nth-child(3) {
+        background: #28c840;
+      }
+    }
+
+    & :global(svg) {
+      width: 1.9cqw;
+      height: 1.9cqw;
+      margin: 0 0.8cqw;
+    }
+  }
+
+  .address {
+    flex: 1;
+    margin-left: 1.2cqw;
+    padding: 0.75cqw 1.8cqw;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.8);
+    font-size: 1.35cqw;
+    line-height: 1.4;
+  }
+
+  .icon {
+    position: relative;
+
+    & :global(img) {
+      width: 2.5cqw;
+      height: auto;
+    }
+
+    & b {
+      position: absolute;
+      right: -1cqw;
+      bottom: -0.8cqw;
+      min-width: 1.7cqw;
+      padding: 0 0.4cqw;
+      border-radius: 0.5cqw;
+      background: #d93025;
+      color: #fff;
+      font-size: 1.15cqw;
+      font-weight: 700;
+      line-height: 1.6cqw;
+      text-align: center;
+    }
+  }
+
+  .body,
+  .pointer {
+    --panel: 33cqw;
+
+    /* Where the pointer goes. */
+    --icon: 96cqw 2.6cqw;
+    --reference: 73cqw 45.4cqw;
+    --field: 56cqw 33.4cqw;
+  }
+
+  .body {
+    display: grid;
+    grid-template: 100% / 1fr var(--panel);
+    height: 52cqw;
+    background: #fff;
+  }
+
+  .page {
+    min-width: 0;
+    padding: 0 5cqw;
+    overflow: clip;
+    font-size: 1.75cqw;
+  }
+
+  /* Portuguese wall tiles. */
+  .tiles {
+    --blue: #2c6fc9;
+
+    height: 9.5cqw;
+    margin: 0 -5cqw 4cqw;
+    background:
+      radial-gradient(circle at 50% 50%, #fff 0 11%, var(--blue) 11.5% 19%, transparent 19.5%),
+      radial-gradient(circle at 0 0, var(--blue) 0 16%, #fff 16.5% 24%, var(--blue) 24.5% 31%, transparent 31.5%),
+      radial-gradient(circle at 100% 0, var(--blue) 0 16%, #fff 16.5% 24%, var(--blue) 24.5% 31%, transparent 31.5%),
+      radial-gradient(circle at 0 100%, var(--blue) 0 16%, #fff 16.5% 24%, var(--blue) 24.5% 31%, transparent 31.5%),
+      radial-gradient(circle at 100% 100%, var(--blue) 0 16%, #fff 16.5% 24%, var(--blue) 24.5% 31%, transparent 31.5%),
+      conic-gradient(from 45deg at 50% 50%, #a9cdf4 25%, #eef6ff 0 50%, #a9cdf4 0 75%, #eef6ff 0);
+    background-size: 4.75cqw 4.75cqw;
+  }
+
+  .title {
+    font-size: 4.3cqw;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .dates {
+    margin-top: 0.9cqw;
+    color: var(--muted);
+  }
+
+  .field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2.8cqw;
+    padding: 1.1cqw 1.2cqw 1.1cqw 1.8cqw;
+    border-radius: 1.4cqw;
+    background: #f1f5fa;
+    color: var(--muted);
+  }
+
+  .value {
+    display: flex;
+    align-items: center;
+    padding: 0.7cqw 1.4cqw;
+    border-radius: 0.9cqw;
+    background: #fff;
+    box-shadow: 0 0 0 0.2cqw #3c86ea;
+    color: var(--ink);
+
+    & b {
+      font-weight: 600;
+    }
+
+    & i {
+      width: 0.16cqw;
+      height: 2.1cqw;
+      margin-left: 0.3cqw;
+      background: #0b57d0;
+    }
+  }
+
+  dl {
+    margin: 2.2cqw 0 0;
+
+    & div {
+      display: flex;
+      padding: 1.25cqw 0;
+      border-top: 1px solid var(--line);
+
+      &:first-child {
+        border: 0;
+      }
+    }
+  }
+
+  dt {
+    width: 6.4cqw;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .docked {
+    position: relative;
+    overflow: clip;
+    box-shadow: -1px 0 rgb(38 84 150 / 0.16);
+
+    /* Keeps its width, so the panel slides in instead of stretching. */
+    & :global(img) {
+      width: var(--panel);
+      height: auto;
+    }
+  }
+
+  .picked {
+    position: absolute;
+    top: calc(var(--panel) * 1.185);
+    left: calc(var(--panel) * 0.076);
+    width: calc(var(--panel) * 0.2);
+    height: calc(var(--panel) * 0.066);
+    border-radius: 0.3cqw;
+    background: #b4d5fe;
+    mix-blend-mode: multiply;
+    opacity: 0;
+  }
+
+  .pointer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.4cqw;
+    opacity: 0;
+
+    & svg {
+      position: relative;
+      filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+    }
+
+    & i {
+      position: absolute;
+      top: -90%;
+      left: -80%;
+      width: 200%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgb(11 87 208 / 0.35);
+      opacity: 0;
+    }
+  }
+
+  /*
+   * The story, in six seconds: click the icon, the panel slides in beside the
+   * page, pick the reference in the email and paste it in the plan.
+   */
+  :global([data-motion]) .browser {
+    & .body,
+    & .pointer,
+    & .pointer i,
+    & .icon,
+    & .picked,
+    & .value b {
+      animation-duration: 6s;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-play-state: paused;
+    }
+
+    & .body {
+      animation-name: dock;
+    }
+
+    & .pointer {
+      animation-name: point;
+    }
+
+    & .pointer i {
+      animation-name: press;
+    }
+
+    & .icon {
+      animation-name: push;
+    }
+
+    & .picked {
+      animation-name: pick;
+    }
+
+    & .value b {
+      animation-name: paste;
+    }
+  }
+
+  @keyframes dock {
+    0%,
+    24% {
+      grid-template: 100% / 1fr 0cqw;
+      animation-timing-function: cubic-bezier(0.2, 0.85, 0.2, 1);
+    }
+
+    36%,
+    100% {
+      grid-template: 100% / 1fr var(--panel);
+    }
+  }
+
+  @keyframes point {
+    0% {
+      opacity: 0;
+      translate: 46cqw 34cqw;
+      animation-timing-function: ease-out;
+    }
+
+    6% {
+      opacity: 1;
+      translate: 46cqw 34cqw;
+      animation-timing-function: cubic-bezier(0.4, 0, 0.15, 1);
+    }
+
+    20%,
+    40% {
+      translate: var(--icon);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.15, 1);
+    }
+
+    53%,
+    60% {
+      translate: var(--reference);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.15, 1);
+    }
+
+    74%,
+    90% {
+      opacity: 1;
+      translate: var(--field);
+    }
+
+    100% {
+      opacity: 0;
+      translate: var(--field);
+    }
+  }
+
+  @keyframes press {
+    0%,
+    22%,
+    55%,
+    76% {
+      opacity: 0;
+      scale: 0.3;
+    }
+
+    22.1%,
+    55.1%,
+    76.1% {
+      opacity: 1;
+      scale: 0.3;
+    }
+
+    29%,
+    62%,
+    83%,
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes push {
+    0%,
+    21%,
+    30%,
+    100% {
+      scale: 1;
+    }
+
+    23% {
+      scale: 0.82;
+    }
+  }
+
+  @keyframes pick {
+    0%,
+    55% {
+      opacity: 0;
+    }
+
+    56%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes paste {
+    0%,
+    78.9% {
+      opacity: 0;
+    }
+
+    79%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* On a phone the panel matters more than the page beside it. */
+  @media (max-width: 680px) {
+    .bar {
+      gap: 1.6cqw;
+      height: 11cqw;
+      padding: 0 4cqw;
+
+      & > i {
+        width: 2.2cqw;
+        height: 2.2cqw;
+      }
+
+      & :global(svg) {
+        width: 4cqw;
+        height: 4cqw;
+      }
+    }
+
+    .address {
+      padding: 1.2cqw 3cqw;
+      font-size: 3cqw;
+      white-space: nowrap;
+      overflow: clip;
+    }
+
+    .icon {
+      & :global(img) {
+        width: 5.4cqw;
+      }
+
+      & b {
+        right: -2.2cqw;
+        bottom: -1.6cqw;
+        min-width: 3.6cqw;
+        border-radius: 1cqw;
+        font-size: 2.6cqw;
+        line-height: 3.5cqw;
+      }
+    }
+
+    .body,
+    .pointer {
+      --panel: 60cqw;
+      --icon: 93cqw 5cqw;
+      --reference: 50cqw 84cqw;
+      --field: 17cqw 73cqw;
+    }
+
+    .body {
+      height: 109cqw;
+    }
+
+    .pointer {
+      width: 5.4cqw;
+    }
+
+    .page {
+      padding: 0 0 0 4cqw;
+      font-size: 3.4cqw;
+      line-height: 1.4;
+    }
+
+    .tiles {
+      height: 16cqw;
+      margin: 0 0 5cqw -4cqw;
+      background-size: 8cqw 8cqw;
+    }
+
+    .title {
+      font-size: 7.4cqw;
+    }
+
+    .dates {
+      margin-top: 2cqw;
+    }
+
+    .field {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2cqw;
+      margin: 5cqw 4cqw 0 0;
+      padding: 2.6cqw;
+      border-radius: 3cqw;
+    }
+
+    .value {
+      padding: 1.4cqw 2.4cqw;
+      border-radius: 2cqw;
+      box-shadow: 0 0 0 0.5cqw #3c86ea;
+
+      & i {
+        width: 0.4cqw;
+        height: 4cqw;
+        margin-left: 0.6cqw;
+      }
+    }
+
+    dl {
+      margin: 4cqw 4cqw 0 0;
+
+      & div {
+        flex-direction: column;
+        padding: 2.6cqw 0;
+      }
+    }
+  }
+</style>
