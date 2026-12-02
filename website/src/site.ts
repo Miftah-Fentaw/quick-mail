@@ -1,0 +1,15 @@
+/** The few things to fill in. Everything else follows from these. */
+export const site = {
+  /** Your own domain, such as 'https://quickmail.example'. */
+  url: '',
+  /** The page in the Chrome Web Store, once it is published. */
+  storeUrl: '',
+  /** An address people can write to. Without one, they are sent to GitHub. */
+  email: '',
+  repo: 'https://github.com/Miftah-Fentaw/quick-mail',
+  author: {
+    name: 'Miftah Fentaw',
+    url: 'https://www.miftahfentaw.site/',
+    github: 'https://github.com/Miftah-Fentaw',
+  },
+};
