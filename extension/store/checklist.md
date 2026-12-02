@@ -25,21 +25,21 @@ For yourself only, do steps 4.3 and 4.4 and stop there. That ends the weekly sig
 
 ## 1. Put up a website
 
-- [x] Put the website online: <https://quick-mails.vercel.app/>.
+- [x] Put the website online: <https://quickmail.miftahfentaw.site/>.
 - [x] Put the address in `website/src/site.ts` as `url`.
 - [ ] Add an `email` there too if people may write to you. Otherwise the support page
       sends them to GitHub.
 - [ ] Read `privacy.md` and `terms.md` in `website/src/pages`. They speak in your name.
-- [ ] Connect a domain of your own. Google wants "a verified domain you own", and people with
+- [x] Connect a domain of your own. Google wants "a verified domain you own", and people with
       a `vercel.app` address
       [got stuck](https://discuss.google.dev/t/396107) even after Search Console had
       accepted it. In Vercel, go to **Settings** > **Domains**, add an address such as
       `quickmail.miftahfentaw.site`, and make the DNS record it shows where you bought the
       domain. Don't let it redirect, because Google doesn't allow that for the homepage.
-- [ ] Check that `/`, `/privacy/`, `/terms/` and `/support/` open there.
+- [x] Check that `/`, `/privacy/`, `/terms/` and `/support/` open there.
 - [ ] Verify the domain in [Search Console](https://search.google.com/search-console) as a
       **Domain**, with the same Google account as your Google Cloud project.
-- [ ] Change `url` in `website/src/site.ts` and the addresses in [listing.md](listing.md).
+- [x] Change `url` in `website/src/site.ts` and the addresses in [listing.md](listing.md).
 
 The homepage already has what Google looks for: what Quick Mail does, why it asks for each
 permission and a link to the privacy policy, all without signing in.
@@ -67,8 +67,8 @@ client was made for. So upload first, without publishing.
 - [ ] In the dashboard, click **Add new item** and upload it. **Don't submit it yet.**
 - [ ] Copy the **Item ID**, the 32 letters near the top.
 
-Your own copy in `chrome://extensions` keeps its old ID and its old client, so you can go on
-working on it. The one from the store counts as another extension, with its own sign-in and
+Your own copy in `chrome://extensions` keeps its old ID and its old client for now, so it
+still works. The one from the store counts as another extension, with its own sign-in and
 settings.
 
 ## 4. Set up Google for the public
@@ -89,10 +89,16 @@ In the [Google Auth platform](https://console.cloud.google.com/auth):
 
 Only if it is for anyone:
 
-5. [ ] **Data Access**: both permissions, with the reasons from [listing.md](listing.md).
-6. [ ] Record the video described in [listing.md](listing.md) and put it on YouTube as
+5. [ ] Give your own copy the store's ID, so that you can test and film the real sign-in. In
+       the store dashboard, **Package** > **View public key**: copy what is between the BEGIN
+       and END lines, without line breaks, to `.env.local` as `WXT_EXTENSION_KEY`, and put the
+       store's client ID there too. Run `npm run build`, remove Quick Mail from
+       `chrome://extensions` and load `.output/chrome-mv3` again. Once you can sign in, delete
+       the old client in **Clients**.
+6. [ ] **Data Access**: both permissions, with the reasons from [listing.md](listing.md).
+7. [ ] Record the video described in [listing.md](listing.md) and put it on YouTube as
        **Unlisted**.
-7. [ ] **Verification Center**: submit, then answer the emails from Google.
+8. [ ] **Verification Center**: submit, then answer the emails from Google.
 
 Google also asks for a yearly security assessment from apps that can reach Gmail data
 through a server. Quick Mail has no server, so it should not need one, but Google

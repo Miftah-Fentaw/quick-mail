@@ -59,9 +59,9 @@ package)
 `images/promo-small.png` and `images/promo-marquee.png`. They show the real app with a
 made-up mailbox.
 
-**Homepage:** https://quick-mails.vercel.app/
+**Homepage:** https://quickmail.miftahfentaw.site/
 
-**Support:** https://quick-mails.vercel.app/support/
+**Support:** https://quickmail.miftahfentaw.site/support/
 
 ## Privacy practices
 
@@ -93,7 +93,7 @@ too.
 **Certify** all the statements below that. They are true: no data is sold or passed on,
 used for anything else, or used for credit.
 
-**Privacy policy:** https://quick-mails.vercel.app/privacy/
+**Privacy policy:** https://quickmail.miftahfentaw.site/privacy/
 
 ## Test instructions
 
@@ -113,6 +113,13 @@ Leave out step 3 once Google has verified it.
 
 ## Google verification
 
+**Scopes.** These two and no others, because Google compares them with what the app asks for:
+
+- `https://www.googleapis.com/auth/gmail.modify`
+- `https://www.googleapis.com/auth/userinfo.profile`
+
+**What features will you use?** Email client.
+
 **Why `gmail.modify`:**
 
 > Quick Mail is an email client in the browser's side panel. It lists, searches and
@@ -131,11 +138,16 @@ Leave out step 3 once Google has verified it.
 English. About two minutes is enough:
 
 1. Show your homepage and the extension's page in `chrome://extensions`, with its ID.
-2. Click **Sign in with Google**. Show the whole consent screen, with the name Quick Mail
-   and the permissions. Google also wants to see the client ID in the address bar of that
-   window. If Chrome shows none, show the client ID in Google Cloud instead.
+2. Click **Sign in with Google**. Show the warning that Google hasn't verified the app, and
+   the whole consent screen, with the name Quick Mail and both permissions. Google also
+   wants to see the client ID in the address bar of that window. If Chrome shows none, show
+   the client ID in Google Cloud instead.
 3. Show the inbox, open an email and search for one.
 4. Mark an email as unread, star it, archive it, undo that, report spam and delete one.
    Show one of these changes in Gmail.
 5. Open the settings and point out the photo.
 6. Sign out.
+
+The video has to show every client in the Google Cloud project. So use the store's client for
+your own copy too, as in step 4.5 of [checklist.md](checklist.md), and delete the old one first.
+Use an account without private email, or one you don't mind showing.
