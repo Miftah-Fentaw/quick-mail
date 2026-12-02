@@ -1,0 +1,13 @@
+# The extension and the website each have their own list too.
+.DS_Store
+node_modules/
+*.log
+
+.env
+.env.*
+!.env.example
+
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
