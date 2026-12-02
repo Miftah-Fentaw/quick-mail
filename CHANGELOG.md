@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0 (not released yet)
+
+The first version.
+
+- Your Gmail in the side panel, or in a small popup under the icon
+- All mail, unread, inbox, starred, sent, drafts and spam as tabs you can reorder
+- Search with Gmail's operators, filters, and searches saved as tabs
+- HTML email shown safely, with web pictures hidden until you ask
+- Mark as read, star, archive, delete and report spam, for one or many emails, with undo
+- The unread number on the icon, and notifications with **Mark as read** and **Archive**
+- Light and dark themes, and a glass effect you can turn off
