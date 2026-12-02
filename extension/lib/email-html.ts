@@ -41,6 +41,8 @@ export interface EmailHtmlOptions {
 
 export interface SafeEmailHtml {
   html: string;
+  /** It has its own colours, which expect white paper behind them. */
+  needsPaper: boolean;
   hasHiddenPictures: boolean;
 }
 
@@ -70,23 +72,31 @@ function fixImage(
 
   const contentId = /^cid:(.+)/i.exec(src)?.[1];
   const attached = contentId && inlineImages[decodeUri(contentId)];
-  // Without a source, the description shows instead of a broken picture.
-  if (attached) image.setAttribute('src', attached);
-  else image.removeAttribute('src');
+  if (attached) {
+    image.setAttribute('src', attached);
+    return false;
+  }
+  // Shows what the picture is of, instead of Chrome's broken picture.
+  const label = image.ownerDocument.createElement('span');
+  label.className = 'quick-mail-picture';
+  label.textContent = image.getAttribute('alt')?.trim() ?? '';
+  if (label.textContent) image.replaceWith(label);
+  else image.remove();
   return isFromWeb;
 }
 
-/** Heights that follow the frame would make it grow forever. */
-const withoutViewportHeights = (css: string) =>
-  css.replace(/[\d.]+[sld]?vh\b/gi, 'auto');
+const adaptCss = (css: string) =>
+  css
+    // Heights that follow the frame would make it grow forever.
+    .replace(/[\d.]+[sld]?vh\b/gi, 'auto')
+    // This follows the computer, which can differ from the theme chosen here.
+    .replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi, '(width < 0px)');
 
-function baseStyle(hasColors: boolean, isDark: boolean): string {
-  // Email with its own colours expects white paper. The rest follows the theme.
-  const isLight = hasColors || !isDark;
+/** The email's own styles come later, so those win. */
+function baseStyle(isLight: boolean): string {
   return `
     :root {
       color-scheme: ${isLight ? 'light' : 'dark'};
-      background: ${hasColors ? '#ffffff' : 'transparent'};
       color: ${isLight ? '#1f1f1f' : '#e3e3e3'};
       overflow: auto hidden;
     }
@@ -95,15 +105,20 @@ function baseStyle(hasColors: boolean, isDark: boolean): string {
       min-height: 0 !important;
     }
     body {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 16px;
+      margin: 16px;
       font: 14px/1.5 system-ui, sans-serif;
       overflow-wrap: break-word;
     }
-    a { color: ${isLight ? '#0b57d0' : '#a8c7fa'}; }
+    a[href] { color: ${isLight ? '#0b57d0' : '#a8c7fa'}; }
     pre { white-space: pre-wrap; }
     img:not(table img) { max-width: 100%; height: auto; }
+    .quick-mail-picture {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgb(128 128 128 / 0.16);
+      font: 12px/1.5 system-ui, sans-serif;
+    }
   `;
 }
 
@@ -121,6 +136,7 @@ export function prepareEmailHtml(
   }) as HTMLElement;
   const create = root.ownerDocument.createElement.bind(root.ownerDocument);
   const cleaned = root.outerHTML;
+  const needsPaper = HAS_COLORS.test(cleaned);
 
   for (const tracker of root.querySelectorAll(TRACKERS)) tracker.remove();
   for (const link of root.querySelectorAll('[href]')) fixLink(link, composeTo);
@@ -129,10 +145,10 @@ export function prepareEmailHtml(
   );
   for (const element of root.querySelectorAll('[style*="vh" i]')) {
     const style = element.getAttribute('style')!;
-    element.setAttribute('style', withoutViewportHeights(style));
+    element.setAttribute('style', adaptCss(style));
   }
   for (const style of root.querySelectorAll('style')) {
-    style.textContent = withoutViewportHeights(style.textContent);
+    style.textContent = adaptCss(style.textContent);
   }
 
   const policy = create('meta');
@@ -148,12 +164,13 @@ export function prepareEmailHtml(
   referrer.name = 'referrer';
   referrer.content = 'no-referrer';
   const style = create('style');
-  style.textContent = baseStyle(HAS_COLORS.test(cleaned), isDark);
+  style.textContent = baseStyle(needsPaper || !isDark);
   // The policy only counts for what comes after it.
   root.querySelector('head')!.prepend(policy, referrer, style);
 
   return {
     html: `<!doctype html>${root.outerHTML}`,
+    needsPaper,
     hasHiddenPictures:
       hidden.length > 0 ||
       (!showPictures &&
