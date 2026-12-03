@@ -24,6 +24,7 @@ import { SelectRow } from './SelectRow';
 import { Sheet, SheetGroup } from './Sheet';
 import { Switch } from './Switch';
 import { TabOrder } from './TabOrder';
+import { WebAccountOAuthPoc } from './WebAccountOAuthPoc';
 
 const THEMES: { value: Theme; label: string }[] = [
   { value: 'light', label: 'Light' },
@@ -49,6 +50,7 @@ export function SettingsSheet({ mailView, onClose }: SettingsSheetProps) {
     <Sheet title="Account and settings" isTitleHidden onClose={onClose}>
       <div className="scroll-slim relative min-h-0 space-y-5 overflow-y-auto px-3 pb-4">
         <ProfileHeader />
+        <WebAccountOAuthPoc />
 
         <SheetGroup
           title="Tabs"

@@ -76,17 +76,18 @@ async function request<T>(
   params: Params = {},
   signal?: AbortSignal,
   body?: unknown,
+  oneTimeToken?: string,
 ): Promise<T> {
   const url = buildUrl(path, params);
   let triedNewToken = false;
 
   for (let attempt = 0; ; attempt++) {
-    const token = await getToken();
+    const token = oneTimeToken ?? (await getToken());
     const response = await send(url, token, signal, body);
     if (response.status === 204) return undefined as T;
     if (response.ok) return response.json();
 
-    if (response.status === 401 && !triedNewToken) {
+    if (response.status === 401 && !oneTimeToken && !triedNewToken) {
       triedNewToken = true;
       await discardToken(token);
       continue;
@@ -104,6 +105,18 @@ async function request<T>(
 
 export async function getAccount(): Promise<Account> {
   const profile = await request<{ emailAddress: string }>('profile');
+  return { email: profile.emailAddress };
+}
+
+/** Checks a temporary OAuth token without putting it in Chrome's auth cache. */
+export async function getAccountWithToken(token: string): Promise<Account> {
+  const profile = await request<{ emailAddress: string }>(
+    'profile',
+    {},
+    undefined,
+    undefined,
+    token,
+  );
   return { email: profile.emailAddress };
 }
 

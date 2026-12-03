@@ -21,6 +21,9 @@ After you sign in with Google and agree, Quick Mail uses:
   in Gmail.
 - **Your Google photo**, to show it in Quick Mail.
 - **Your Google sign-in**, which Chrome manages, to ask Google for the above.
+- **For the temporary account chooser experiment**, the selected email address is
+  sent to Google as a sign-in hint for a silent authorization check. The access
+  token is used only to check that account's Gmail address and is not saved.
 
 ## What Quick Mail changes
 

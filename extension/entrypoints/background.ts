@@ -1,11 +1,15 @@
 import {
   accountItem,
   authorize,
+  authorizeWebAccountPoc,
   describeSignInError,
   SIGN_IN_MESSAGE,
   signInErrorItem,
+  WEB_ACCOUNT_POC_MESSAGE,
+  type WebAccountPocRequest,
+  type WebAccountPocResponse,
 } from '@/lib/auth';
-import { getAccount } from '@/lib/gmail';
+import { getAccount, getAccountWithToken } from '@/lib/gmail';
 import { checkMail, forgetMail } from '@/lib/new-mail';
 import { actFromNotification, openFromNotification } from '@/lib/notifications';
 import { applyOpenMode } from '@/lib/open-mode';
@@ -23,9 +27,14 @@ export default defineBackground(() => {
   });
 
   browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-    if (message !== SIGN_IN_MESSAGE) return;
-    void signIn().finally(() => sendResponse());
-    return true; // Keeps the channel open until sendResponse is called.
+    if (message === SIGN_IN_MESSAGE) {
+      void signIn().finally(() => sendResponse());
+      return true; // Keeps the channel open until sendResponse is called.
+    }
+    if (isWebAccountPocRequest(message)) {
+      void runWebAccountPoc(message).then(sendResponse);
+      return true;
+    }
   });
 
   browser.alarms.onAlarm.addListener(({ name }) => {
@@ -40,6 +49,37 @@ export default defineBackground(() => {
     void actFromNotification(id, buttonIndex).then(checkMail);
   });
 });
+
+function isWebAccountPocRequest(
+  message: unknown,
+): message is WebAccountPocRequest {
+  if (!message || typeof message !== 'object') return false;
+  const request = message as Partial<WebAccountPocRequest>;
+  return (
+    request.type === WEB_ACCOUNT_POC_MESSAGE &&
+    typeof request.clientId === 'string' &&
+    (request.prompt === 'select_account' || request.prompt === 'none') &&
+    (request.loginHint === undefined || typeof request.loginHint === 'string')
+  );
+}
+
+async function runWebAccountPoc(
+  request: WebAccountPocRequest,
+): Promise<WebAccountPocResponse> {
+  let redirectUri = '';
+  try {
+    redirectUri = browser.identity.getRedirectURL('oauth-poc');
+    const { token, expiresIn } = await authorizeWebAccountPoc(
+      request.clientId,
+      request.prompt,
+      request.loginHint,
+    );
+    const { email } = await getAccountWithToken(token);
+    return { ok: true, email, expiresIn, redirectUri };
+  } catch (error) {
+    return { ok: false, error: describeSignInError(error), redirectUri };
+  }
+}
 
 async function setUp(): Promise<void> {
   const { sidePanel } = await getPreferences();

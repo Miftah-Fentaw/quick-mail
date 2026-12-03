@@ -4,6 +4,7 @@
 
 The first version.
 
+- Experimental Google account chooser proof of concept in settings
 - Your Gmail in the side panel, or in a small popup under the icon
 - All mail, unread, inbox, starred, sent, drafts and spam as tabs you can reorder
 - Search with Gmail's operators, filters, and searches saved as tabs
