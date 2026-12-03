@@ -172,15 +172,16 @@ It asks for as little as it can:
 
 | Permission | What it is for |
 | --- | --- |
-| `gmail.modify` | Showing your email, and marking, starring, archiving and deleting it |
-| `userinfo.profile` | Your own photo, so you can see which account you are in |
+| `gmail.messages.readonly` | Showing and searching your email, and noticing new email |
+| `gmail.messages.modify` | Marking, starring and archiving it, and moving it to spam or the trash |
+| `gmail.labels.readonly` | The unread number, and filtering by your labels |
+| `userinfo.email`, `userinfo.profile` | Your own address and photo, so you can see which account you are in |
 | `identity`, `storage` | Signing in with Google, and remembering your settings |
 | `alarms`, `notifications` | Checking for new email every minute, and telling you |
 | `sidePanel` | Opening beside the page |
 | `gmail.googleapis.com` | The one address it may reach to load and change your email |
 
-Google describes `gmail.modify` as including sending. It is still the smallest permission
-that can mark an email as read. The full story is in the
+None of them allows sending email or deleting it permanently. The full story is in the
 [privacy policy](https://quickmail.miftahfentaw.site/privacy/).
 
 ## How it works
@@ -353,10 +354,10 @@ Yes. There are no ads and no paid version, and the code is open under the MIT li
 </details>
 
 <details>
-<summary><b>Why does Google say it can send email?</b></summary>
+<summary><b>Can it send email in my name?</b></summary>
 
-Google's smallest permission for marking an email as read also covers sending. Quick Mail
-never uses that part. The only file that talks to Gmail is
+No. It doesn't ask Google for permission to send. The permissions are in
+[`wxt.config.ts`](extension/wxt.config.ts), and the only file that talks to Gmail is
 [`lib/gmail.ts`](extension/lib/gmail.ts), so you can check.
 
 </details>
