@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.0.0 (not released yet)
+## 1.1.0 (not released yet)
+
+- One-time codes detected in opened emails, with a button to copy them
+- A small window at the bottom right when a one-time code comes in, which copies it with
+  one click and closes by itself. You can turn it off
+- A link to the privacy policy where you sign in and in the settings
+- Smaller Google permissions, which don't include sending email. You have to sign in again
+
+## 1.0.0 (3 December 2026)
 
 The first version.
 
@@ -8,9 +16,6 @@ The first version.
 - All mail, unread, inbox, starred, sent, drafts and spam as tabs you can reorder
 - Search with Gmail's operators, filters, and searches saved as tabs
 - HTML email shown safely, with web pictures hidden until you ask
-- One-time codes detected in opened emails, with a button to copy them
-- A small window at the bottom right when a one-time code comes in, which copies it with
-  one click and closes by itself. You can turn it off
 - Mark as read, star, archive, delete and report spam, for one or many emails, with undo
 - The unread number on the icon, and notifications with **Mark as read** and **Archive**
 - Light and dark themes, and a glass effect you can turn off
