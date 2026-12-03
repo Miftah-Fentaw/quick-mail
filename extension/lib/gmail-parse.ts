@@ -41,7 +41,7 @@ const ENTITIES: Record<string, string> = {
 };
 
 // Not done with the DOM, because the background worker has none.
-function decodeEntities(text: string): string {
+export function decodeEntities(text: string): string {
   return text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (match, code: string) => {
     if (!code.startsWith('#')) return ENTITIES[code.toLowerCase()] ?? match;
     const point = /^#x/i.test(code)

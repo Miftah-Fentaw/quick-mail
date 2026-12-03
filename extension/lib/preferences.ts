@@ -19,6 +19,8 @@ export interface Preferences {
   /** The unread number on the toolbar icon. */
   badge: boolean;
   alerts: Alerts;
+  /** The small window that opens when a one-time code comes in. */
+  codes: boolean;
   startTab: Tab;
   /** Tab IDs, without the pinned ones, which always come first. */
   tabOrder: string[];
@@ -34,6 +36,7 @@ const DEFAULTS: Preferences = {
   pictures: false,
   badge: true,
   alerts: 'all',
+  codes: true,
   startTab: 'inbox',
   tabOrder: [],
 };
