@@ -33,11 +33,15 @@ You need your own Google OAuth client. This takes about ten minutes, once.
 5. **Add yourself as a tester**: **Audience** > **Test users** > **Add users**.
    Enter the Gmail address you will sign in with, then **Save**.
 6. **Declare the permissions**: **Data Access** > **Add or remove scopes**. Select
-   these two, then **Save**:
-   - `https://www.googleapis.com/auth/gmail.modify`, the smallest permission that
-     can mark email as read. Google describes it as including sending, which
-     Quick Mail never does.
-   - `https://www.googleapis.com/auth/userinfo.profile`, for your photo.
+   these five, then **Save**:
+   - `https://www.googleapis.com/auth/gmail.messages.readonly`, to show email.
+   - `https://www.googleapis.com/auth/gmail.messages.modify`, to mark, star,
+     archive and delete it. Unlike `gmail.modify`, it can't send.
+   - `https://www.googleapis.com/auth/gmail.labels.readonly`, for the unread
+     number and your labels.
+   - `https://www.googleapis.com/auth/userinfo.email` and
+     `https://www.googleapis.com/auth/userinfo.profile`, for your address and
+     photo.
 7. **Create the client**: **Clients** > **Create client**. Set the application
    type to **Chrome Extension** and paste the extension ID into **Item ID**.
 8. **Copy the client ID** into `.env.local`:
