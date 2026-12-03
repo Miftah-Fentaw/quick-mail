@@ -2,7 +2,7 @@
 layout: ../layouts/TextPage.astro
 title: Privacy policy
 description: What Quick Mail uses from your Google account, what stays on your computer and who else receives something.
-updated: 2 December 2026
+updated: 3 December 2026
 ---
 
 Quick Mail is a Chrome extension by [Miftah Fentaw](https://www.miftahfentaw.site/) that
@@ -14,7 +14,9 @@ have no server, so we never receive, see or store any of it.
 After you sign in with Google and agree, Quick Mail uses:
 
 - **Your email**, including senders, recipients, subjects, text, attached pictures, drafts
-  and labels, to show, search and filter it.
+  and labels, to show, search and filter it. When an email comes in or you open one, Quick
+  Mail also looks for a one-time code in it, on your computer, so you can copy it with one
+  click.
 - **Your email address**, to show which account is signed in and to open the right account
   in Gmail.
 - **Your Google photo**, to show it in Quick Mail.
@@ -39,6 +41,9 @@ never deletes it permanently.
 
 Notifications show the sender, subject and first words of new email. Your computer may
 keep them in its notification history. You can turn notifications off in Quick Mail.
+
+A one-time code that comes in is shown in a small window, with the sender. It is gone when
+that window closes, unless you copied it. You can turn this off too.
 
 ## Who else receives something
 

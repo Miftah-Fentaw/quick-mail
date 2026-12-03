@@ -6,6 +6,7 @@ import {
   Hash,
   House,
   Image,
+  KeyRound,
   PanelRight,
   Sparkles,
   SunMoon,
@@ -66,6 +67,13 @@ export function SettingsSheet({ mailView, onClose }: SettingsSheetProps) {
             value={preferences.alerts}
             options={ALERTS}
             onChange={(alerts) => void setPreferences({ alerts })}
+          />
+          <Switch
+            icon={<IconTile icon={KeyRound} color="amber" />}
+            label="Pop-up for one-time codes"
+            hint="Opens at the bottom right for 20 seconds."
+            checked={preferences.codes}
+            onChange={(codes) => void setPreferences({ codes })}
           />
           <Switch
             icon={<IconTile icon={Hash} color="purple" />}
