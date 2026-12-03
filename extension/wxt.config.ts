@@ -35,9 +35,13 @@ export default defineConfig({
         oauth2: {
           client_id: clientId,
           scopes: [
-            // The smallest one that can mark email as read.
-            'https://www.googleapis.com/auth/gmail.modify',
-            // For the user's photo.
+            // Together these do less than gmail.modify, which can also send.
+            'https://www.googleapis.com/auth/gmail.messages.readonly',
+            'https://www.googleapis.com/auth/gmail.messages.modify',
+            // For the unread number and the filter by label.
+            'https://www.googleapis.com/auth/gmail.labels.readonly',
+            // For the user's address and photo.
+            'https://www.googleapis.com/auth/userinfo.email',
             'https://www.googleapis.com/auth/userinfo.profile',
           ],
         },
