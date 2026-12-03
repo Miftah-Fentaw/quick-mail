@@ -2,7 +2,7 @@
 layout: ../layouts/TextPage.astro
 title: Privacy policy
 description: What Quick Mail uses from your Google account, what stays on your computer and who else receives something.
-updated: 2 December 2026
+updated: 3 December 2026
 ---
 
 Quick Mail is a Chrome extension by [Miftah Fentaw](https://www.miftahfentaw.site/) that
@@ -19,6 +19,9 @@ After you sign in with Google and agree, Quick Mail uses:
   in Gmail.
 - **Your Google photo**, to show it in Quick Mail.
 - **Your Google sign-in**, which Chrome manages, to ask Google for the above.
+- **For the temporary account chooser experiment**, the selected email address is
+  sent to Google as a sign-in hint for a silent authorization check. The access
+  token is used only to check that account's Gmail address and is not saved.
 
 ## What Quick Mail changes
 

@@ -78,6 +78,14 @@ npm run zip      # package for the Chrome Web Store, in .output
 
 Both builds have the same extension ID, so load one at a time.
 
+### Account chooser proof of concept
+
+The Settings screen has a temporary test for Google's account chooser and
+silent renewal. It needs a Web application OAuth client ID with the displayed
+`chromiumapp.org` redirect address registered. The test uses the same scopes as
+the extension's current manifest, checks the selected Gmail address, and then
+discards the access token. It does not add or switch Quick Mail accounts.
+
 The icons, logo and splash animation in `public/` are made from the two files in
 `assets/`. To change them, replace those files and run `npm run images` (needs
 ffmpeg).

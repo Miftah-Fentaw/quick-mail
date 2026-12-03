@@ -23,6 +23,21 @@ export const signInErrorItem = storage.defineItem<string | null>(
 /** Sent by the popup. The background answers when sign-in has finished. */
 export const SIGN_IN_MESSAGE = 'sign-in';
 
+export const WEB_ACCOUNT_POC_MESSAGE = 'web-account-oauth-poc';
+
+export type WebAccountPocPrompt = 'select_account' | 'none';
+
+export interface WebAccountPocRequest {
+  type: typeof WEB_ACCOUNT_POC_MESSAGE;
+  clientId: string;
+  prompt: WebAccountPocPrompt;
+  loginHint?: string;
+}
+
+export type WebAccountPocResponse =
+  | { ok: true; email: string; expiresIn: number; redirectUri: string }
+  | { ok: false; error: string; redirectUri: string };
+
 const messageOf = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
 
@@ -70,6 +85,70 @@ export async function authorize(): Promise<void> {
       "Google didn't give Quick Mail access to Gmail. Sign in again and tick the box for Gmail.",
     );
   }
+}
+
+/** Temporary account chooser experiment. The returned token is never stored. */
+export async function authorizeWebAccountPoc(
+  clientId: string,
+  prompt: WebAccountPocPrompt,
+  loginHint?: string,
+): Promise<{ token: string; expiresIn: number }> {
+  const scopes = browser.runtime.getManifest().oauth2?.scopes ?? [];
+  if (scopes.length === 0) {
+    throw new Error('This build has no Google OAuth scopes configured.');
+  }
+
+  const redirectUri = browser.identity.getRedirectURL('oauth-poc');
+  const state = crypto.randomUUID();
+  const authorizeUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  authorizeUrl.search = new URLSearchParams({
+    client_id: clientId.trim(),
+    redirect_uri: redirectUri,
+    response_type: 'token',
+    scope: scopes.join(' '),
+    prompt,
+    state,
+    ...(prompt === 'none' && loginHint ? { login_hint: loginHint } : {}),
+  }).toString();
+
+  const result = await browser.identity.launchWebAuthFlow({
+    url: authorizeUrl.href,
+    interactive: prompt !== 'none',
+    ...(prompt === 'none' && {
+      abortOnLoadForNonInteractive: false,
+      timeoutMsForNonInteractive: 10_000,
+    }),
+  });
+  if (!result) throw new Error('Google sign-in was cancelled.');
+
+  const callback = new URL(result);
+  const expected = new URL(redirectUri);
+  if (
+    callback.origin !== expected.origin ||
+    callback.pathname !== expected.pathname
+  ) {
+    throw new Error('Google returned an unexpected sign-in address.');
+  }
+
+  const response = new URLSearchParams(callback.hash.slice(1));
+  const error = response.get('error') ?? callback.searchParams.get('error');
+  if (error) {
+    throw new Error(
+      response.get('error_description') ??
+        callback.searchParams.get('error_description') ??
+        error,
+    );
+  }
+  if (response.get('state') !== state) {
+    throw new Error('Google sign-in did not match this request.');
+  }
+
+  const token = response.get('access_token');
+  const expiresIn = Number(response.get('expires_in'));
+  if (!token || !Number.isFinite(expiresIn) || expiresIn <= 0) {
+    throw new Error('Google did not return a usable access token.');
+  }
+  return { token, expiresIn };
 }
 
 export async function signOut(): Promise<void> {
