@@ -18,6 +18,7 @@ import { usePreferences } from '@/hooks/usePreferences';
 import { switchOpenMode } from '@/lib/open-mode';
 import type { Alerts, Theme } from '@/lib/preferences';
 import { TABS } from '@/lib/query';
+import { PRIVACY_URL } from '@/lib/website';
 import { IconTile } from './IconTile';
 import { ProfileHeader } from './ProfileHeader';
 import { SelectRow } from './SelectRow';
@@ -179,6 +180,15 @@ export function SettingsSheet({ mailView, onClose }: SettingsSheetProps) {
             className="font-semibold text-accent hover:underline"
           >
             Miftah Fentaw
+          </a>
+          <br />
+          <a
+            href={PRIVACY_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-accent hover:underline"
+          >
+            Privacy policy
           </a>
           <br />
           Not made or endorsed by Google
