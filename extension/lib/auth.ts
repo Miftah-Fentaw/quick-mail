@@ -53,7 +53,8 @@ export async function discardToken(token: string): Promise<void> {
 
 /** Asks the user for access. Opens a Google window if it was not given yet. */
 export async function authorize(): Promise<void> {
-  if (!browser.runtime.getManifest().oauth2) {
+  const { oauth2 } = browser.runtime.getManifest();
+  if (!oauth2) {
     throw new Error(
       'This build has no Google client ID. Add it to .env.local and rebuild.',
     );
@@ -61,13 +62,15 @@ export async function authorize(): Promise<void> {
   const { token, grantedScopes = [] } = await browser.identity.getAuthToken({
     interactive: true,
   });
-  // Google lets people continue without ticking the box for Gmail. Every
-  // request would then fail, and look as if the session had expired.
-  const isGmailAllowed = grantedScopes.some((scope) => scope.includes('/gmail.'));
+  // Google lets people continue without ticking every box for Gmail. Some
+  // requests would then fail, and look as if the session had expired.
+  const isGmailAllowed = (oauth2.scopes ?? [])
+    .filter((scope) => scope.includes('/gmail.'))
+    .every((scope) => grantedScopes.includes(scope));
   if (token && grantedScopes.length > 0 && !isGmailAllowed) {
     await discardToken(token);
     throw new Error(
-      "Google didn't give Quick Mail access to Gmail. Sign in again and tick the box for Gmail.",
+      "Google didn't give Quick Mail all the access it needs. Sign in again and tick every box for Gmail.",
     );
   }
 }
