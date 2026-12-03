@@ -8,6 +8,7 @@ The first version.
 - All mail, unread, inbox, starred, sent, drafts and spam as tabs you can reorder
 - Search with Gmail's operators, filters, and searches saved as tabs
 - HTML email shown safely, with web pictures hidden until you ask
+- One-time codes detected in opened emails, with a button to copy them
 - Mark as read, star, archive, delete and report spam, for one or many emails, with undo
 - The unread number on the icon, and notifications with **Mark as read** and **Archive**
 - Light and dark themes, and a glass effect you can turn off

@@ -5,9 +5,11 @@ import { useInlineImages } from '@/hooks/useEmails';
 import { useGmailLinks } from '@/hooks/useGmailLinks';
 import { useIsDark, usePreferences } from '@/hooks/usePreferences';
 import { prepareEmailHtml } from '@/lib/email-html';
+import { findOneTimeCode } from '@/lib/one-time-code';
 import type { EmailDetail } from '@/lib/types';
 import { EmailFrame } from './EmailFrame';
 import { ErrorBoundary } from './ErrorBoundary';
+import { OneTimeCodeCard } from './OneTimeCodeCard';
 
 /** Leaves out a full stop or bracket after the link, but not one inside it. */
 const WEB_LINK =
@@ -17,6 +19,9 @@ const NO_IMAGES = {};
 
 /** The text of an email. Give it a key, so each one starts without pictures. */
 export function EmailBody({ email }: { email: EmailDetail }) {
+  const code = useMemo(() => findOneTimeCode(email), [email]);
+  const codeCard = code ? <OneTimeCodeCard code={code} /> : null;
+
   if (email.bodyHtml) {
     return (
       <ErrorBoundary
@@ -24,37 +29,46 @@ export function EmailBody({ email }: { email: EmailDetail }) {
           <InGmail email={email}>This email can&apos;t be shown here.</InGmail>
         }
       >
-        <HtmlBody email={email} html={email.bodyHtml} />
+        <>
+          {codeCard}
+          <HtmlBody email={email} html={email.bodyHtml} />
+        </>
       </ErrorBoundary>
     );
   }
 
   if (email.bodyText) {
     return (
-      <p className="p-4 text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap">
-        {email.bodyText.split(WEB_LINK).map((part, index) =>
-          index % 2 === 1 ? (
-            <a
-              key={index}
-              href={part}
-              target="_blank"
-              rel="noreferrer"
-              className="text-accent hover:underline"
-            >
-              {part}
-            </a>
-          ) : (
-            part
-          ),
-        )}
-      </p>
+      <>
+        {codeCard}
+        <p className="p-4 text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap">
+          {email.bodyText.split(WEB_LINK).map((part, index) =>
+            index % 2 === 1 ? (
+              <a
+                key={index}
+                href={part}
+                target="_blank"
+                rel="noreferrer"
+                className="text-accent hover:underline"
+              >
+                {part}
+              </a>
+            ) : (
+              part
+            ),
+          )}
+        </p>
+      </>
     );
   }
 
   return (
-    <InGmail email={email}>
-      {email.snippet || 'This email has no text.'}
-    </InGmail>
+    <>
+      {codeCard}
+      <InGmail email={email}>
+        {email.snippet || 'This email has no text.'}
+      </InGmail>
+    </>
   );
 }
 
