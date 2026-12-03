@@ -140,6 +140,7 @@ Click your photo to open the settings.
 | --- | --- | --- |
 | Tabs | Any order you like. All mail and Unread stay in front | Inbox, Starred, Sent, Drafts, Spam |
 | Notifications | All email, Primary only, off | All email |
+| Pop-up for one-time codes | On, off | On |
 | Unread number on the icon | On, off | On |
 | Opens on | Any of the seven built-in tabs | Inbox |
 | Sender icons, message previews, group by date | On, off | On |

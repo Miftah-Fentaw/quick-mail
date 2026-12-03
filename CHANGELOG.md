@@ -9,6 +9,8 @@ The first version.
 - Search with Gmail's operators, filters, and searches saved as tabs
 - HTML email shown safely, with web pictures hidden until you ask
 - One-time codes detected in opened emails, with a button to copy them
+- A small window at the bottom right when a one-time code comes in, which copies it with
+  one click and closes by itself. You can turn it off
 - Mark as read, star, archive, delete and report spam, for one or many emails, with undo
 - The unread number on the icon, and notifications with **Mark as read** and **Archive**
 - Light and dark themes, and a glass effect you can turn off
