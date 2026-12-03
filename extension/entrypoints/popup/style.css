@@ -363,6 +363,18 @@
   }
 }
 
+/* How much longer the window with a one-time code stays. */
+@keyframes time-left {
+  to {
+    scale: 0 1;
+  }
+}
+
+.time-left {
+  transform-origin: left;
+  animation: time-left linear forwards;
+}
+
 .slide-in {
   transition:
     translate 0.32s cubic-bezier(0.25, 1, 0.4, 1),
@@ -383,5 +395,9 @@
   .profile-ring,
   .profile-ring::before {
     transition: none;
+  }
+
+  .time-left {
+    display: none;
   }
 }
