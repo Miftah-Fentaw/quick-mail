@@ -1,4 +1,5 @@
 import { useAccount } from '@/hooks/useAccount';
+import { PRIVACY_URL } from '@/lib/website';
 import { primaryButton } from './StatusMessage';
 
 export function SignInView() {
@@ -29,13 +30,24 @@ export function SignInView() {
       )}
       <div className="mt-4 space-y-2 text-xs text-pretty text-muted">
         <p>
-          Quick Mail uses this to show your email here, and to mark, star,
-          archive or delete it when you do. Your email goes straight from Google
-          to this browser and nowhere else.
+          Quick Mail uses this to show your email here, to find one-time codes
+          in it, and to mark, star, archive or delete it when you do. Opening an
+          email marks it as read. Your email goes straight from Google to this
+          browser and nowhere else.
         </p>
         <p>
-          Google will also mention sending email, because that comes with
-          permission to mark email as read. Quick Mail never sends anything.
+          If Google shows boxes to tick, tick them all. None of them lets Quick
+          Mail send email or delete it for good.
+        </p>
+        <p>
+          <a
+            href={PRIVACY_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-accent hover:underline"
+          >
+            Privacy policy
+          </a>
         </p>
       </div>
     </main>
