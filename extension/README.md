@@ -93,6 +93,7 @@ Web Store are in the same folder.
   what the toolbar icon opens
 - `entrypoints/popup/`: the app and its theme (`style.css`)
 - `entrypoints/sidepanel/`: the same app at full height
+- `entrypoints/code/`: the small window that shows a one-time code when it comes in
 - `components/`: UI
 - `hooks/`: account, preferences, data fetching and view state
 - `lib/auth.ts`: Google tokens and who is signed in
@@ -101,6 +102,7 @@ Web Store are in the same folder.
 - `lib/mail-actions.ts`, `lib/mail-cache.ts`: changing email, and showing it at once
 - `lib/new-mail.ts`, `lib/notifications.ts`, `lib/badge.ts`: what happens when
   email arrives
+- `lib/one-time-code.ts`, `lib/code-window.ts`: finding a one-time code, and showing it
 - `lib/profile.ts`: your Google photo
 - `lib/query.ts`: turns tabs, filters and search text into a Gmail query
 - `lib/query-client.ts`: caching
