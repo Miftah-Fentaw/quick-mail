@@ -4,7 +4,6 @@ import { toDetail, toSummary, type GmailMessage } from './gmail-parse';
 import type { LabelRequest } from './mail-actions';
 import {
   GmailError,
-  type Account,
   type EmailDetail,
   type EmailSummary,
   type InlineImage,
@@ -102,11 +101,6 @@ async function request<T>(
   }
 }
 
-export async function getAccount(): Promise<Account> {
-  const profile = await request<{ emailAddress: string }>('profile');
-  return { email: profile.emailAddress };
-}
-
 /** Finds emails, newest first. Gmail only returns IDs here, not the emails. */
 export async function searchEmails(
   query: string,
@@ -181,9 +175,21 @@ export async function getUnreadCount(): Promise<number> {
   return inbox.messagesUnread ?? 0;
 }
 
-/** Where Gmail's log of changes is now. */
-export async function getHistoryId(): Promise<string> {
-  const { historyId } = await request<{ historyId: string }>('profile');
+/**
+ * Where to start in Gmail's log of changes: at the newest email, because asking
+ * for the end of the log takes a wider permission. Null in an empty mailbox.
+ */
+export async function getHistoryId(): Promise<string | null> {
+  const { messages = [] } = await request<{ messages?: { id: string }[] }>(
+    'messages',
+    { maxResults: '1' },
+  );
+  const [newest] = messages;
+  if (!newest) return null;
+  const { historyId } = await request<{ historyId: string }>(
+    `messages/${newest.id}`,
+    { format: 'minimal', fields: 'historyId' },
+  );
   return historyId;
 }
 
