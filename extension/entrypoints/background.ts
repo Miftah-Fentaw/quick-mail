@@ -5,11 +5,11 @@ import {
   SIGN_IN_MESSAGE,
   signInErrorItem,
 } from '@/lib/auth';
-import { getAccount } from '@/lib/gmail';
 import { checkMail, forgetMail } from '@/lib/new-mail';
 import { actFromNotification, openFromNotification } from '@/lib/notifications';
 import { applyOpenMode } from '@/lib/open-mode';
 import { getPreferences, watchPreferences } from '@/lib/preferences';
+import { getAccount } from '@/lib/profile';
 
 const CHECK_ALARM = 'check-mail';
 
