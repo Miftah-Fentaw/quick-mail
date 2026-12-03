@@ -7,7 +7,7 @@ Checked against Google's documentation on 3 December 2026. Links are at the end.
 
 ## First: who is it for?
 
-Quick Mail asks for `gmail.modify`, which Google calls a **restricted** permission.
+Quick Mail asks to read Gmail, and Google calls that kind of permission **restricted**.
 That decides how much work publishing is.
 
 | | Just you and people you know | Anyone |
@@ -63,7 +63,8 @@ permission and a link to the privacy policy, all without signing in.
 The store gives the extension its own ID, and Google sign-in only works for the ID its
 client was made for. So upload first, without publishing.
 
-- [ ] Run `npm run zip`. It makes `.output/quick-mail-extension-1.0.0-chrome-store.zip`.
+- [ ] Run `npm run zip`. It makes a file in `.output` that ends in
+      `-chrome-store.zip`.
 - [ ] In the dashboard, click **Add new item** and upload it. **Don't submit it yet.**
 - [ ] Copy the **Item ID**, the 32 letters near the top.
 
@@ -95,14 +96,18 @@ Only if it is for anyone:
        store's client ID there too. Run `npm run build`, remove Quick Mail from
        `chrome://extensions` and load `.output/chrome-mv3` again. Once you can sign in, delete
        the old client in **Clients**.
-6. [ ] **Data Access**: both permissions, with the reasons from [listing.md](listing.md).
+6. [ ] **Data Access**: all five permissions, with the reasons from [listing.md](listing.md).
 7. [ ] Record the video described in [listing.md](listing.md) and put it on YouTube as
        **Unlisted**.
-8. [ ] **Verification Center**: submit, then answer the emails from Google.
+8. [ ] **Verification Center**: submit, then answer the emails from Google. The first one is a
+       long checklist. The review waits until you reply, and [listing.md](listing.md) has a
+       text for that.
 
-Google also asks for a yearly security assessment from apps that can reach Gmail data
-through a server. Quick Mail has no server, so it should not need one, but Google
-decides that during the verification.
+Google's pages don't agree about the yearly security assessment.
+[One](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification)
+asks for it when an app can reach Gmail data through a server, which Quick Mail doesn't have.
+[Another](https://support.google.com/cloud/answer/13465431) asks for it from every app with a
+restricted permission. So the reply asks Google to decide.
 
 ## 5. Try it with your real account
 
