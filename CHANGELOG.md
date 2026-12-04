@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.1.0 (not released yet)
+## 1.1.1 (4 December 2026)
+
+- Signing in works again after you took away Quick Mail's access in your Google account. It
+  got stuck on "No profile: HTTP 401"
+
+## 1.1.0 (4 December 2026)
 
 - One-time codes detected in opened emails, with a button to copy them
 - A small window at the bottom right when a one-time code comes in, which copies it with
