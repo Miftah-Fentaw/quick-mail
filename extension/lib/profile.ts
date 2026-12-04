@@ -1,5 +1,5 @@
-import { getToken } from './auth';
-import type { Account } from './types';
+import { discardToken, getToken } from './auth';
+import { GmailError, type Account } from './types';
 
 const USER_INFO = 'https://www.googleapis.com/oauth2/v3/userinfo';
 
@@ -9,12 +9,18 @@ interface UserInfo {
 }
 
 async function getUserInfo(signal?: AbortSignal): Promise<UserInfo> {
+  const token = await getToken();
   const response = await fetch(USER_INFO, {
-    headers: { Authorization: `Bearer ${await getToken()}` },
+    headers: { Authorization: `Bearer ${token}` },
     credentials: 'omit',
     cache: 'no-store',
     signal,
   });
+  if (response.status === 401) {
+    // Otherwise Chrome would keep giving us the same one.
+    await discardToken(token);
+    throw new GmailError('auth', 'HTTP 401');
+  }
   if (!response.ok) throw new Error(`No profile: HTTP ${response.status}`);
   return response.json();
 }
