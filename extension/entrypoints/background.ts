@@ -10,6 +10,7 @@ import { actFromNotification, openFromNotification } from '@/lib/notifications';
 import { applyOpenMode } from '@/lib/open-mode';
 import { getPreferences, watchPreferences } from '@/lib/preferences';
 import { getAccount } from '@/lib/profile';
+import { GmailError, type Account } from '@/lib/types';
 
 const CHECK_ALARM = 'check-mail';
 
@@ -72,12 +73,24 @@ function signIn(): Promise<void> {
   return signingIn;
 }
 
+async function getSignedInAccount(): Promise<Account> {
+  await authorize();
+  try {
+    return await getAccount();
+  } catch (error) {
+    if (!(error instanceof GmailError && error.kind === 'auth')) throw error;
+    // Chrome still had a token from before the user took away access. It is
+    // gone now, so this time Google asks.
+    await authorize();
+    return getAccount();
+  }
+}
+
 /** Runs here because the popup closes as soon as the Google window opens. */
 async function askToSignIn(): Promise<void> {
   await signInErrorItem.setValue(null);
   try {
-    await authorize();
-    await accountItem.setValue(await getAccount());
+    await accountItem.setValue(await getSignedInAccount());
     void checkMail();
   } catch (error) {
     await signInErrorItem.setValue(describeSignInError(error));
